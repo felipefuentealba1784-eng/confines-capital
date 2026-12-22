@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0E1B2C">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icono-192.png"><link rel="apple-touch-icon" href="icono-180.png">
+<title>Confines Capital</title>
+<style>@font-face{font-family:'IBM Plex Sans';src:url(plex-sans-400.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'IBM Plex Sans';src:url(plex-sans-600.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'IBM Plex Serif';src:url(plex-serif-400.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'IBM Plex Mono';src:url(plex-mono-400.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'IBM Plex Mono';src:url(plex-mono-600.woff2) format('woff2');font-weight:600;font-display:swap}
+:root{--t:#0E1B2C;--p:#F6F3EC;--g:#1F7A4D;--r:#B3261E;--a:#B08D57;--m:#5B6573;--l:#E2DCCF;--w:#fff;--n:#A8641B}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--p);color:var(--t);font:15px/1.45 'IBM Plex Sans',-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.f{font-family:'IBM Plex Serif',Georgia,serif}
+.n,.reloj{font-family:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+.up{color:var(--g)}.dn{color:var(--r)}.mu{color:var(--m)}
+.top{position:sticky;top:0;z-index:5;background:var(--t);color:var(--p);display:flex;align-items:center;gap:10px;padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top));min-height:56px}
+.lp{width:30px;height:30px;border:1.5px solid var(--a);color:var(--a);font:700 12px 'IBM Plex Serif',Georgia,serif;display:grid;place-items:center;flex:none}
+.top .tt{flex:1;min-width:0}
+.top .t1{font-family:'IBM Plex Serif',Georgia,serif;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .t2{font-size:11px;opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top button{background:none;border:1px solid rgba(246,243,236,.35);color:var(--p);border-radius:3px;padding:7px 10px;font-size:12px;min-height:36px}
+main{max-width:560px;margin:0 auto;padding:4px 0 96px}
+body.banco main{max-width:1180px}
+.card{background:var(--w);border:1px solid var(--l);border-radius:4px;padding:14px;margin:10px 12px}
+.k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--m)}
+h2.f{font-size:21px;font-weight:400;margin:14px 14px 2px}
+.sub{font-size:13px;color:var(--m);margin:0 14px 6px}
+.chip{display:inline-block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;border:1px solid currentColor;padding:2px 7px;border-radius:2px;white-space:nowrap}
+.btn{display:block;width:100%;min-height:46px;border:0;border-radius:3px;background:var(--t);color:var(--p);font-weight:600;font-size:15px;margin-top:10px;padding:0 12px}
+.btn.sec{background:var(--w);color:var(--t);border:1px solid var(--t)}
+.btn.rojo{background:var(--r)}
+.btn.peq{display:inline-flex;align-items:center;width:auto;min-height:38px;font-size:13px;margin:8px 6px 0 0}
+.btn:disabled{opacity:.35;cursor:default}
+.tabs{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--w);border-top:1px solid var(--l);padding-bottom:env(safe-area-inset-bottom);z-index:6}
+.tabs a{flex:1;text-align:center;padding:13px 0 14px;font-size:clamp(8.5px,2.6vw,11px);letter-spacing:.02em;text-transform:uppercase;color:var(--m);text-decoration:none;position:relative;min-width:0}
+.tabs a.on{color:var(--t);font-weight:700;box-shadow:inset 0 2px 0 var(--a)}
+.tabs a .pt{position:absolute;top:8px;right:calc(50% - 30px);width:8px;height:8px;border-radius:50%;background:var(--r)}
+label.c{display:block;font-size:12px;color:var(--m);margin:12px 0 4px}
+.i{width:100%;border:1px solid var(--l);border-radius:3px;background:var(--w);padding:10px;min-height:44px}
+textarea.i{min-height:78px;resize:vertical}
+.code{font:600 22px 'IBM Plex Mono',ui-monospace,Menlo,monospace;letter-spacing:.3em;text-transform:uppercase;text-align:center}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{border:1px solid var(--l);background:var(--w);border-radius:3px;padding:8px 10px;font-size:13px;min-height:40px}
+.chips button.on{background:var(--t);color:var(--p);border-color:var(--t)}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px solid #F0EBE1;font-size:14px}
+.row:last-child{border-bottom:0}
+.bar{height:6px;background:#EEE8DC;border-radius:3px;position:relative;margin:3px 0 9px}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--t)}
+.bar .tk{position:absolute;top:-2px;bottom:-2px;border-left:1.5px solid #fff}
+.al{background:var(--r);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:9px 14px;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.al.v-oportunidad{background:var(--g)}.al.v-1{background:var(--t)}.al.v-2{background:#8A4B12}
+.al .reloj{font-size:15px;letter-spacing:0}
+.al .reloj.dn{color:#fff;background:rgba(0,0,0,.28);padding:1px 7px;border-radius:2px}
+.sala .reloj.dn{color:#FF9D94}
+.st{display:flex;gap:4px;margin:10px 12px 0}
+.st span{flex:1;text-align:center;font-size:11px;padding:6px 0;border-bottom:2px solid var(--l);color:var(--m)}
+.st .ok{border-color:var(--t);color:var(--t)}.st .now{border-color:var(--a);color:var(--t);font-weight:700}
+.op{display:flex;gap:10px;align-items:center;margin:8px 12px;padding:12px;background:var(--w);border:1px solid var(--l);border-radius:4px;width:calc(100% - 24px);text-align:left;font-size:14px}
+.op.sel{border:1.5px solid var(--t);box-shadow:inset 3px 0 0 var(--a)}
+.op .L{width:28px;height:28px;border:1px solid var(--t);display:grid;place-items:center;font:700 14px 'IBM Plex Serif',Georgia,serif;flex:none}
+.op.sel .L{background:var(--t);color:var(--p)}
+.op small{display:block;color:var(--m);font-size:12px;margin-top:2px}
+.op:disabled{opacity:.5}
+.ban{padding:10px 12px;border-radius:3px;font-size:13px;margin-top:8px}
+.ban.ok{background:#E3F0E8;color:var(--g)}.ban.av{background:#F7E9DC;color:#8A4B12}.ban.er{background:#F8E1DE;color:var(--r)}.ban.in{background:#EAE6DD;color:var(--t)}
+.arbol{padding:4px 12px 8px 14px}
+.nd{position:relative;margin:0 0 6px;padding:8px 10px;border:1px solid var(--l);background:var(--w);border-radius:3px;font-size:13px}
+.nd .s{font-size:12px;color:var(--m);margin-top:3px}
+.nd.c::before{content:'';position:absolute;left:-11px;top:50%;width:10px;border-top:1px solid #BDB4A2}
+.nd.c::after{content:'';position:absolute;left:-11px;top:-7px;height:calc(50% + 7px);border-left:1px solid #BDB4A2}
+.nd.e{border-left:3px solid var(--t);font-family:'IBM Plex Serif',Georgia,serif;font-size:14px}
+.nd.r{background:#F4F0E7}.nd.g{color:#A39B8C;border-style:dashed;background:transparent}
+.nd.cr{border-left:3px solid var(--r)}.nd.vivo{border-style:dashed;border-color:var(--a);background:transparent}
+.tag{float:right;margin-left:6px}
+.fondo{position:fixed;inset:0;background:rgba(14,27,44,.45);z-index:20;display:none}
+.fondo.on{display:block}
+.hoja{position:fixed;left:0;right:0;bottom:0;max-height:90vh;overflow:auto;background:var(--p);border-radius:10px 10px 0 0;z-index:21;padding:16px 16px calc(20px + env(safe-area-inset-bottom));transform:translateY(110%);visibility:hidden;transition:transform .2s,visibility .2s;max-width:640px;margin:0 auto}
+.hoja.on{transform:none;visibility:visible}
+.hoja h3{font-family:'IBM Plex Serif',Georgia,serif;font-weight:400;font-size:20px;margin-bottom:4px}
+#toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:var(--t);color:var(--p);padding:11px 15px;border-radius:4px;font-size:13px;z-index:30;display:none;max-width:92vw;box-shadow:0 4px 18px rgba(0,0,0,.25)}
+#toast.err{background:var(--r)}
+.emp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr))}
+.mini{display:flex;gap:10px;font-size:12px}
+.mini b{font-weight:600}
+.lv{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--m)}
+.niveles{display:flex;gap:4px}
+.niveles button{flex:1;min-height:40px;border:1px solid var(--l);background:var(--w);border-radius:3px;font-weight:600}
+.niveles button.on{background:var(--t);color:var(--p);border-color:var(--t)}
+.check{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #F0EBE1;font-size:14px}
+.check input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:#0E1B2C}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;font-size:15px}
+.total b{font-family:'IBM Plex Serif',Georgia,serif;font-size:24px;font-weight:400}
+.sala{background:var(--t);color:var(--p);min-height:100vh;padding:14px}
+.sala .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.sala .cs{border:1px solid rgba(246,243,236,.2);border-radius:4px;padding:12px;cursor:pointer;background:none;color:inherit;text-align:left;display:flex;flex-direction:column;min-height:150px}
+.sala .cs.cr{border-top:3px solid #E8776D}
+.sala .cs.no{opacity:.45;cursor:default}
+.sala .big{font:600 clamp(56px,14vw,120px) 'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums;line-height:1}
+.sala .pb{height:4px;background:rgba(246,243,236,.15);margin:8px 0}
+.sala .pb i{display:block;height:100%;background:var(--a)}
+.sala .cs.cr .pb i{background:#E8776D}
+.sala ol{display:flex;gap:10px;list-style:none;counter-reset:p;flex-wrap:wrap}
+.sala ol li{flex:1;min-width:120px;font-size:14px;border-top:1px solid rgba(246,243,236,.35);padding-top:6px;counter-increment:p}
+.sala ol li::before{content:counter(p) '  ';color:var(--a);font-weight:700}
+.sala button.sb{background:none;border:1px solid rgba(246,243,236,.35);color:var(--p);border-radius:3px;padding:8px 12px;min-height:40px}
+.fuera{color:var(--r);font-weight:600}
+.inicio{min-height:100vh;background:var(--t);color:var(--p);padding:28px 18px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.inicio .card{color:var(--t);text-align:left;width:100%;max-width:440px;margin:10px 0}
+.beta{display:inline-block;margin-top:8px;font-size:10px;letter-spacing:.16em;border:1px solid var(--a);color:var(--a);padding:2px 8px;border-radius:2px}
+.cerrado{background:#EAE6DD;color:var(--t);text-align:center;padding:9px;font-size:12px;letter-spacing:.06em}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+button:focus-visible,a:focus-visible,.i:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+
+.cursos{padding:10px 12px 0}.cursos button{flex:1;max-width:160px}.senal{background:#F7E9DC;color:#8A4B12}.espera{cursor:progress}.espera .btn{opacity:.6}h1.f{line-height:1.2}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="fondo" id="fondo" data-a="cerrar-hoja"></div>
+<div class="hoja" id="hoja" role="dialog" aria-modal="true"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="config.js"></script>
+<script src="fb.js" defer></script>
+<script>
+const CAT = {"nota":"Cifras en millones de pesos del juego e indicadores de 0 a 100. Calibradas por simulación el 3-12-2026 (herramientas/simular2.py).","aviso_de_tiempo_en_cada_alerta":"Tienen {m} minutos para resolverlo: el reloj ya corre en la pizarra.","niveles":{"oportunidad":{"minutos":10,"exigencia":"Versión breve: tesis + 1 razón"},"1":{"minutos":20,"exigencia":"Estructura completa del producto"},"2":{"minutos":30,"exigencia":"Estructura completa + contraargumento y refutación"},"3":{"minutos":45,"exigencia":"Negociación oral + acuerdo escrito + defensa oral al azar"}},"productos_de_clase":{"propuesta_de_acuerdo":{"nombre":"Propuesta de acuerdo","pasos":["El problema en una oración","Qué quiere cada parte","Nuestra propuesta","Qué cede cada parte","Cómo se cumplirá"]},"carta_formal":{"nombre":"Carta formal","pasos":["Destinatario y saludo","Motivo de la carta","Petición con dos razones","Cierre cordial","Firma con el cargo"]},"informe_de_decision":{"nombre":"Informe de decisión","pasos":["Situación","Opciones evaluadas","Decisión (tesis)","Dos razones con datos","Riesgo y cómo lo enfrentaremos"]},"discurso_persuasivo":{"nombre":"Discurso persuasivo","pasos":["Saludo que capte la atención","Tesis","Dos argumentos con evidencia","Respuesta a una objeción","Llamado a la acción"]},"comunicado_publico":{"nombre":"Comunicado público","pasos":["Titular","Qué pasó (solo hechos)","Postura de la empresa","Evidencia","Compromiso"]},"escrito_de_descargos":{"nombre":"Escrito de descargos","pasos":["Hechos que reconocemos","Hechos que rebatimos","Pruebas","Argumento central","Qué solicitamos"]},"plan_de_accion":{"nombre":"Plan de acción","pasos":["Objetivo","Tres acciones con su departamento responsable","Costo de cada acción","Cómo sabremos que funcionó"]},"acuerdo_escrito":{"nombre":"Acuerdo escrito (crisis)","antes":"Negociación oral entre las partes","pasos":["Partes","Problema","Compromisos de cada parte","Plazos","Firmas"],"despues":"Defensa oral obligatoria de 1 o 2 integrantes sorteados"}},"reglas_de_encadenamiento":["Si hay un evento hijo pendiente, sale ese.","Si no, decide el indicador más bajo: 0–24 crisis de esa categoría; 25–39 nivel 2; 40–60 nivel 1 (rama nueva de esa categoría).","Los tres indicadores en 61 o más: oportunidad de la categoría con menos eventos recibidos.","Equilibrio: si la categoría elegida es la misma del evento anterior y no está en crisis (25 o más), se pasa a la siguiente más baja.","Empate: gana la categoría de la que la empresa recibió menos eventos; si sigue el empate, al azar.","Sin ramas nuevas en la categoría: se repite la que vivió hace más tiempo.","El docente siempre puede cambiar el evento propuesto antes de enviarlo.","Los eventos son extraordinarios: el docente decide cuándo lanzarlos; no hay en todas las clases."],"eventos":[{"id":1,"categoria":"economico","titulo":"Huelga en la obra","mensaje":"Los trabajadores paralizan la obra: exigen 8 % de reajuste.","costo_inmediato":"–$5 M por cada clase sin resolver","producto":"propuesta_de_acuerdo","rutas":[{"ruta":"A","nombre":"Negociar en una mesa de diálogo","efecto":{"dinero_millones":-30,"indicadores":{"social":10}},"desencadena":{"tipo":"oportunidad","nivel":"oportunidad","mensaje":"Los trabajadores proponen mejoras a la obra.","producto":"plan_de_accion","minutos":10,"si_bien":{"texto":"Aprovecharla","dinero_millones":20,"indicadores":{"economico":10}},"si_mal":{"texto":"Ignorarla","nota":"sin efecto"}}},{"ruta":"B","nombre":"Contratar reemplazos","efecto":{"dinero_millones":-10,"indicadores":{"social":-20}},"desencadena":{"tipo":"conflicto","nivel":"2","mensaje":"Los trabajadores despedidos demandan a la empresa.","producto":"escrito_de_descargos","minutos":30,"si_bien":{"texto":"Acuerdo de indemnización","dinero_millones":-60,"indicadores":{"social":15},"resultado":"cierra la rama"},"si_mal":{"texto":"Ir a juicio","dinero_millones":-20,"indicadores":{"social":-15},"resultado":"crisis"}}},{"ruta":"C","nombre":"Esperar a que cedan","efecto":{"dinero_millones":-50,"indicadores":{"economico":-10}},"desencadena":{"tipo":"conflicto","nivel":"2","mensaje":"La huelga llega a la prensa: un canal regional muestra a familias sin sueldo.","producto":"comunicado_publico","minutos":30,"si_bien":{"texto":"Mesa con un mediador","dinero_millones":-40,"indicadores":{"social":10},"resultado":"cierra la rama"},"si_mal":{"texto":"Comunicado culpando al sindicato","indicadores":{"social":-20},"resultado":"crisis"}}}],"crisis":{"titulo":"Paro y bloqueo","mensaje":"El sindicato bloquea el acceso y el Concejo suspende el permiso de obra.","costo":"–$10 M por clase sin resolver","salida_buena":{"texto":"Acuerdo firmado con el sindicato y el Concejo","dinero_millones":-80,"indicadores":{"social":20}},"salida_mala":{"texto":"Paro indefinido: el proyecto queda suspendido","resultado":"intervencion"},"nivel":"3","producto":"acuerdo_escrito","minutos":45},"nivel":"1","minutos":20},{"id":2,"categoria":"economico","titulo":"El proveedor no entrega","mensaje":"El distribuidor sube 20 % el precio de los materiales y atrasa la entrega.","producto":"carta_formal","rutas":[{"ruta":"A","nombre":"Pagar el alza","efecto":{"dinero_millones":-80},"desencadena":{"tipo":"oportunidad","nivel":"oportunidad","mensaje":"El proveedor ofrece un contrato estable con 10 % de descuento.","producto":"informe_de_decision","minutos":10,"si_bien":{"texto":"Aceptar","dinero_millones":20,"indicadores":{"economico":5}},"si_mal":{"texto":"Ignorarla","nota":"sin efecto"}}},{"ruta":"B","nombre":"Cambiar a un proveedor local","efecto":{"dinero_millones":-40,"indicadores":{"social":5},"nota":"2 clases de atraso"},"desencadena":{"tipo":"conflicto","nivel":"2","mensaje":"El proveedor local no da abasto y faltan materiales a mitad de obra.","producto":"carta_formal","minutos":30,"si_bien":{"texto":"Repartir el pedido con otro proveedor local","dinero_millones":-20,"indicadores":{"social":5},"resultado":"cierra la rama"},"si_mal":{"texto":"Volver al distribuidor grande","dinero_millones":-90,"indicadores":{"social":-10},"resultado":"crisis"}}},{"ruta":"C","nombre":"Rediseñar con menos materiales","efecto":{"dinero_millones":-20,"indicadores":{"economico":-5,"ecologico":10}},"desencadena":{"tipo":"conflicto","nivel":"2","mensaje":"La Dirección de Obras objeta el nuevo diseño.","producto":"informe_de_decision","minutos":30,"si_bien":{"texto":"Informe técnico que lo justifique","dinero_millones":-10,"resultado":"cierra la rama"},"si_mal":{"texto":"Construir sin permiso","indicadores":{"economico":-15},"resultado":"crisis"}}}],"crisis":{"titulo":"Obra clausurada","mensaje":"La Municipalidad clausura la obra por falta de materiales y permisos.","costo":"–$10 M por clase","salida_buena":{"texto":"Plan de regularización aprobado","dinero_millones":-60,"indicadores":{"economico":10}},"salida_mala":{"texto":"La Municipalidad retiene el terreno hasta regularizar","resultado":"intervencion"},"nivel":"3","producto":"acuerdo_escrito","minutos":45},"nivel":"1","minutos":20},{"id":3,"categoria":"economico","titulo":"Suelo no apto","mensaje":"El estudio de suelo indica que la franja baja no resiste la obra.","producto":"informe_de_decision","rutas":[{"ruta":"A","nombre":"Reforzar el suelo","efecto":{"dinero_millones":-200,"indicadores":{"ecologico":-10},"ajuste_v2":"ecológico -10 (equilibrio de categorías)"},"desencadena":{"tipo":"oportunidad","nivel":"oportunidad","mensaje":"El estudio encuentra agua subterránea aprovechable.","producto":"informe_de_decision","minutos":10,"si_bien":{"texto":"Usarla en el proyecto","dinero_millones":15,"indicadores":{"ecologico":5}},"si_mal":{"texto":"Ignorarla","nota":"sin efecto"}}},{"ruta":"B","nombre":"Achicar el proyecto un 30 %","efecto":{"dinero_millones":-30,"indicadores":{"social":-15}},"desencadena":{"tipo":"conflicto","nivel":"2","mensaje":"Los vecinos reclaman que el proyecto prometido se redujo.","producto":"discurso_persuasivo","minutos":30,"si_bien":{"texto":"Asamblea que explique el cambio con datos","dinero_millones":-5,"indicadores":{"social":15},"resultado":"cierra la rama"},"si_mal":{"texto":"Negar el cambio","indicadores":{"social":-15},"resultado":"crisis"}}},{"ruta":"C","nombre":"Trasladar la obra a la parte alta","efecto":{"dinero_millones":-90,"indicadores":{"ecologico":10}},"desencadena":{"tipo":"conflicto","nivel":"2","mensaje":"La obra queda junto a las casas; reclamos por sombra y ruido.","producto":"propuesta_de_acuerdo","minutos":30,"si_bien":{"texto":"Rediseñar alturas y horarios","dinero_millones":-25,"indicadores":{"social":10},"resultado":"cierra la rama"},"si_mal":{"texto":"Seguir igual","indicadores":{"social":-20},"resultado":"crisis"}}}],"crisis":{"titulo":"Recurso de protección","mensaje":"Los vecinos presentan un recurso ante la Corte y la obra se detiene.","costo":"–$15 M por clase","salida_buena":{"texto":"Acuerdo con los vecinos ante la Corte","dinero_millones":-50,"indicadores":{"social":20}},"salida_mala":{"texto":"La Corte paraliza la obra mientras se resuelve","resultado":"intervencion"},"nivel":"3","producto":"acuerdo_escrito","minutos":45},"nivel":"1","minutos":20},{"id":4,"categoria":"economico","titulo":"Se atrasa el financiamiento","mensaje":"El fondo regional posterga un año la entrega del dinero.","producto":"discurso_persuasivo","rutas":[{"ruta":"A","nombre":"Pedir un crédito al banco","efecto":{"nota":"costo según el % negociado"},"desencadena":{"tipo":"oportunidad","nivel":"oportunidad","mensaje":"El banco ofrece bajar el % si presentan un plan de pagos.","producto":"plan_de_accion","minutos":10,"si_bien":{"texto":"Plan de pagos argumentado","nota":"% más bajo","indicadores":{"economico":5}},"si_mal":{"texto":"No presentarlo","nota":"sin efecto"}}},{"ruta":"B","nombre":"Sumar un socio privado","efecto":{"dinero_millones":150,"indicadores":{"social":-5,"ecologico":-10},"nota":"cede decisiones","ajuste_v2":"ecológico -10 (equilibrio de categorías)"},"desencadena":{"tipo":"conflicto","nivel":"2","mensaje":"El socio exige cambiar el proyecto para ganar más.","producto":"propuesta_de_acuerdo","minutos":30,"si_bien":{"texto":"Negociar límites por escrito","dinero_millones":-10,"indicadores":{"economico":5},"resultado":"cierra la rama"},"si_mal":{"texto":"Aceptar todo","indicadores":{"social":-15,"ecologico":-10},"resultado":"crisis"}}},{"ruta":"C","nombre":"Campaña de aportes de la comunidad","efecto":{"dinero_millones":40,"indicadores":{"social":15}},"desencadena":{"tipo":"conflicto","nivel":"2","mensaje":"La meta no se alcanza y faltan $60 M.","producto":"comunicado_publico","minutos":30,"si_bien":{"texto":"Rendir cuentas y pedir un segundo aporte","dinero_millones":30,"indicadores":{"social":5},"resultado":"cierra la rama"},"si_mal":{"texto":"Usar el dinero en otra cosa","indicadores":{"social":-25},"resultado":"crisis"}}}],"crisis":{"titulo":"Sin fondos","mensaje":"La empresa no puede pagar a trabajadores ni proveedores (saldo bajo cero).","costo":"Saldo bajo cero","salida_buena":{"texto":"Plan de rescate aprobado por el banco (crédito obligatorio)","indicadores":{"economico":15}},"salida_mala":{"texto":"El banco toma el control de las cuentas","resultado":"intervencion"},"nivel":"3","producto":"acuerdo_escrito","minutos":45},"nivel":"1","minutos":20},{"id":5,"categoria":"social","titulo":"300 firmas en contra","mensaje":"Vecinos del pasaje entregan 300 firmas contra el proyecto al Concejo.","producto":"discurso_persuasivo","rutas":[{"ruta":"A","nombre":"Asamblea abierta con los vecinos","efecto":{"dinero_millones":-5,"indicadores":{"social":15}},"desencadena":{"tipo":"oportunidad","nivel":"oportunidad","mensaje":"Vecinos se ofrecen como comité de seguimiento.","producto":"plan_de_accion","minutos":10,"si_bien":{"texto":"Integrarlos al proyecto","indicadores":{"social":10}},"si_mal":{"texto":"Ignorarlos","indicadores":{"social":-5}}}},{"ruta":"B","nombre":"Cambiar el proyecto según sus demandas","efecto":{"dinero_millones":-40,"indicadores":{"economico":-10,"social":20}},"desencadena":{"tipo":"conflicto","nivel":"2","mensaje":"Otro grupo de vecinos rechaza los cambios.","producto":"propuesta_de_acuerdo","minutos":30,"si_bien":{"texto":"Mesa con ambos grupos","dinero_millones":-10,"indicadores":{"social":10},"resultado":"cierra la rama"},"si_mal":{"texto":"Favorecer a uno solo","indicadores":{"social":-15},"resultado":"crisis"}}},{"ruta":"C","nombre":"Seguir sin cambios","efecto":{"indicadores":{"social":-25}},"desencadena":{"tipo":"conflicto","nivel":"2","mensaje":"Los vecinos llevan el caso a la prensa.","producto":"comunicado_publico","minutos":30,"si_bien":{"texto":"Entrevista con datos y propuestas","indicadores":{"social":10},"resultado":"cierra la rama"},"si_mal":{"texto":"No dar declaraciones","indicadores":{"social":-15},"resultado":"crisis"}}}],"crisis":{"titulo":"Toma del terreno","mensaje":"Vecinos ocupan el terreno e impiden el trabajo.","costo":"–$10 M por clase","salida_buena":{"texto":"Acuerdo público con compromisos firmados","dinero_millones":-40,"indicadores":{"social":20}},"salida_mala":{"texto":"Desalojo: Social –30 y el Concejo revisa el permiso","resultado":"intervencion"},"nivel":"3","producto":"acuerdo_escrito","minutos":45},"nivel":"1","minutos":20},{"id":6,"categoria":"social","titulo":"Noticia falsa en redes","mensaje":"Se viraliza que el proyecto contaminará el río. No es cierto, pero miles lo comparten.","producto":"comunicado_publico","rutas":[{"ruta":"A","nombre":"Comunicado con evidencia","efecto":{"dinero_millones":-5,"indicadores":{"social":10}},"desencadena":{"tipo":"oportunidad","nivel":"oportunidad","mensaje":"Un medio regional ofrece un reportaje sobre la empresa.","producto":"discurso_persuasivo","minutos":10,"si_bien":{"texto":"Aceptar y preparar la vocería","indicadores":{"social":10}},"si_mal":{"texto":"Rechazarlo","nota":"sin efecto"}}},{"ruta":"B","nombre":"Demandar a quien lo publicó","efecto":{"dinero_millones":-30,"indicadores":{"social":-10}},"desencadena":{"tipo":"conflicto","nivel":"2","mensaje":"La demanda se ve como censura y crece la desconfianza.","producto":"comunicado_publico","minutos":30,"si_bien":{"texto":"Retirar la demanda y explicar","indicadores":{"social":5},"resultado":"cierra la rama"},"si_mal":{"texto":"Mantenerla","indicadores":{"social":-15},"resultado":"crisis"}}},{"ruta":"C","nombre":"No responder","efecto":{"indicadores":{"social":-15}},"desencadena":{"tipo":"conflicto","nivel":"2","mensaje":"La noticia falsa suma una segunda acusación.","producto":"escrito_de_descargos","minutos":30,"si_bien":{"texto":"Desmentido con fuentes verificables","dinero_millones":-5,"indicadores":{"social":10},"resultado":"cierra la rama"},"si_mal":{"texto":"Responder con ataques","indicadores":{"social":-15},"resultado":"crisis"}}}],"crisis":{"titulo":"Boicot","mensaje":"Organizaciones llaman a no apoyar a la empresa.","costo":"–$20 M por clase","salida_buena":{"texto":"Campaña de transparencia y visita abierta a la obra","dinero_millones":-30,"indicadores":{"social":20}},"salida_mala":{"texto":"Pierde a sus aliados: Social –20","resultado":"intervencion"},"nivel":"3","producto":"acuerdo_escrito","minutos":45},"nivel":"1","minutos":20},{"id":7,"categoria":"social","titulo":"Hallazgo arqueológico","mensaje":"Al excavar aparecen restos antiguos. Hay que detener la obra y avisar al Consejo de Monumentos Nacionales.","producto":"comunicado_publico","rutas":[{"ruta":"A","nombre":"Detener y avisar","efecto":{"dinero_millones":-40,"indicadores":{"social":10},"nota":"2 clases de atraso"},"desencadena":{"tipo":"oportunidad","nivel":"oportunidad","mensaje":"Proponer un sendero patrimonial en el terreno.","producto":"plan_de_accion","minutos":10,"si_bien":{"texto":"Incluirlo en el proyecto","dinero_millones":-20,"indicadores":{"social":15}},"si_mal":{"texto":"No incluirlo","nota":"sin efecto"}}},{"ruta":"B","nombre":"Rediseñar para proteger el sitio","efecto":{"dinero_millones":-70,"indicadores":{"social":20}},"desencadena":{"tipo":"conflicto","nivel":"2","mensaje":"El rediseño encarece el proyecto y el banco duda.","producto":"informe_de_decision","minutos":30,"si_bien":{"texto":"Informe de costos y beneficios","indicadores":{"economico":5},"resultado":"cierra la rama"},"si_mal":{"texto":"Recortar otras partes sin avisar","indicadores":{"social":-15},"resultado":"crisis"}}},{"ruta":"C","nombre":"Seguir en secreto","efecto":{"indicadores":{"social":-30},"nota":"multa de –$150 M si se descubre"},"desencadena":{"tipo":"conflicto","nivel":"2","mensaje":"Un trabajador denuncia el hallazgo.","producto":"comunicado_publico","minutos":30,"si_bien":{"texto":"Reconocerlo y detener la obra","dinero_millones":-40,"indicadores":{"social":5},"resultado":"cierra la rama"},"si_mal":{"texto":"Negarlo","indicadores":{"social":-20},"resultado":"crisis"}}}],"crisis":{"titulo":"Investigación oficial","mensaje":"La autoridad abre una investigación y el caso llega a la prensa nacional.","costo":"–$15 M por clase","salida_buena":{"texto":"Reparación y plan de protección del sitio","dinero_millones":-100,"indicadores":{"social":15}},"salida_mala":{"texto":"Sanción máxima: obra detenida y multa","resultado":"intervencion"},"nivel":"3","producto":"acuerdo_escrito","minutos":45},"nivel":"1","minutos":20},{"id":8,"categoria":"social","titulo":"El Concejo exige una consulta","mensaje":"El Concejo Municipal pide una consulta ciudadana antes de aprobar el proyecto.","producto":"discurso_persuasivo","rutas":[{"ruta":"A","nombre":"Organizar la consulta","efecto":{"dinero_millones":-15,"nota":"1 clase de atraso"},"desencadena":{"tipo":"oportunidad","nivel":"oportunidad","mensaje":"La consulta muestra apoyo mayoritario.","producto":"discurso_persuasivo","minutos":10,"si_bien":{"texto":"Usar el resultado en la defensa del proyecto","indicadores":{"social":10}},"si_mal":{"texto":"No difundirlo","nota":"sin efecto"}}},{"ruta":"B","nombre":"Argumentar que no es necesaria","efecto":{"nota":"sin costo; Social –10 si no convence"},"desencadena":{"tipo":"conflicto","nivel":"2","mensaje":"Concejales acusan falta de transparencia.","producto":"carta_formal","minutos":30,"si_bien":{"texto":"Aceptar una consulta acotada","dinero_millones":-10,"indicadores":{"social":10},"resultado":"cierra la rama"},"si_mal":{"texto":"Insistir","indicadores":{"social":-15},"resultado":"crisis"}}},{"ruta":"C","nombre":"Proponer una votación entre dos versiones del proyecto","efecto":{"dinero_millones":-25,"indicadores":{"social":15}},"desencadena":{"tipo":"conflicto","nivel":"2","mensaje":"Gana la versión que menos conviene a la empresa.","producto":"informe_de_decision","minutos":30,"si_bien":{"texto":"Aceptar el resultado y ajustar el presupuesto","indicadores":{"economico":-10,"social":15},"resultado":"cierra la rama"},"si_mal":{"texto":"Desconocerlo","indicadores":{"social":-25},"resultado":"crisis"}}}],"crisis":{"titulo":"El Concejo rechaza el proyecto","mensaje":"El Concejo vota en contra y pide un proyecto nuevo.","costo":"Proyecto en pausa","salida_buena":{"texto":"Proyecto corregido con apoyo vecinal","dinero_millones":-40,"indicadores":{"social":20}},"salida_mala":{"texto":"El Concejo congela el permiso","resultado":"intervencion"},"nivel":"3","producto":"acuerdo_escrito","minutos":45},"nivel":"1","minutos":20},{"id":9,"categoria":"ecologico","titulo":"Activistas se amarran a los árboles","mensaje":"Una agrupación ambiental se encadena a los sauces de la orilla para impedir la tala.","producto":"propuesta_de_acuerdo","rutas":[{"ruta":"A","nombre":"Dialogar y cambiar el diseño","efecto":{"dinero_millones":-30,"indicadores":{"ecologico":15}},"desencadena":{"tipo":"oportunidad","nivel":"oportunidad","mensaje":"La agrupación ofrece ayudar a reforestar.","producto":"plan_de_accion","minutos":10,"si_bien":{"texto":"Formar una alianza","indicadores":{"social":5,"ecologico":10}},"si_mal":{"texto":"Rechazarla","nota":"sin efecto"}}},{"ruta":"B","nombre":"Pedir el desalojo","efecto":{"dinero_millones":-5,"indicadores":{"social":-30,"ecologico":-10},"ajuste_v2":"ecológico -10 (equilibrio de categorías)"},"desencadena":{"tipo":"conflicto","nivel":"2","mensaje":"El video del desalojo se viraliza.","producto":"comunicado_publico","minutos":30,"si_bien":{"texto":"Disculpa pública y mesa de diálogo","dinero_millones":-10,"indicadores":{"social":10},"resultado":"cierra la rama"},"si_mal":{"texto":"Justificar el desalojo","indicadores":{"social":-15},"resultado":"crisis"}}},{"ruta":"C","nombre":"Compensar con 3 árboles nativos por cada uno cortado","efecto":{"dinero_millones":-20,"indicadores":{"ecologico":10}},"desencadena":{"tipo":"conflicto","nivel":"2","mensaje":"Los árboles plantados se secan en verano.","producto":"plan_de_accion","minutos":30,"si_bien":{"texto":"Plan de riego y cuidado","dinero_millones":-15,"indicadores":{"ecologico":10},"resultado":"cierra la rama"},"si_mal":{"texto":"No reponerlos","indicadores":{"ecologico":-15},"resultado":"crisis"}}}],"crisis":{"titulo":"Denuncia ambiental","mensaje":"Una denuncia formal detiene la obra mientras se investiga.","costo":"–$10 M por clase","salida_buena":{"texto":"Plan de compensación ambiental aprobado","dinero_millones":-60,"indicadores":{"ecologico":20}},"salida_mala":{"texto":"Multa y suspensión del permiso","resultado":"intervencion"},"nivel":"3","producto":"acuerdo_escrito","minutos":45},"nivel":"1","minutos":20},{"id":10,"categoria":"ecologico","titulo":"Anegamiento del estero La Peta","mensaje":"Las lluvias de junio desbordan el estero, anegan la franja baja del terreno y dañan la obra.","costo_inmediato":"–$60 M","producto":"informe_de_decision","rutas":[{"ruta":"A","nombre":"Construir defensas","efecto":{"dinero_millones":-100,"indicadores":{"ecologico":-10}},"desencadena":{"tipo":"conflicto","nivel":"2","mensaje":"Las defensas desvían el agua hacia las casas del pasaje.","producto":"propuesta_de_acuerdo","minutos":30,"si_bien":{"texto":"Obras de drenaje para los vecinos","dinero_millones":-40,"indicadores":{"social":10},"resultado":"cierra la rama"},"si_mal":{"texto":"Negar la responsabilidad","indicadores":{"social":-20},"resultado":"crisis"}}},{"ruta":"B","nombre":"Dejar la franja como zona verde inundable","efecto":{"dinero_millones":-20,"indicadores":{"economico":-10,"ecologico":15}},"desencadena":{"tipo":"oportunidad","nivel":"oportunidad","mensaje":"El Gobierno Regional ofrece fondos para la zona verde.","producto":"informe_de_decision","minutos":10,"si_bien":{"texto":"Postular con un proyecto argumentado","dinero_millones":50,"indicadores":{"ecologico":5}},"si_mal":{"texto":"No postular","nota":"sin efecto"}}},{"ruta":"C","nombre":"Reparar y seguir igual","efecto":{"dinero_millones":-30,"nota":"puede repetirse","indicadores":{"ecologico":-5},"ajuste_v2":"ecológico -5 (equilibrio de categorías)"},"desencadena":{"tipo":"conflicto","nivel":"2","mensaje":"El anegamiento se repite y vuelve a dañar la obra.","producto":"informe_de_decision","minutos":30,"si_bien":{"texto":"Rediseñar lejos del estero","dinero_millones":-60,"indicadores":{"ecologico":10},"resultado":"cierra la rama"},"si_mal":{"texto":"Volver a reparar","dinero_millones":-60,"indicadores":{"economico":-15},"resultado":"crisis"}}}],"crisis":{"titulo":"Zona de riesgo","mensaje":"La autoridad declara la franja zona de riesgo y prohíbe construir en ella.","costo":"Obra detenida","salida_buena":{"texto":"Proyecto reubicado en la parte alta","dinero_millones":-80,"indicadores":{"ecologico":10}},"salida_mala":{"texto":"Pierde la franja baja del terreno","resultado":"intervencion"},"nivel":"3","producto":"acuerdo_escrito","minutos":45},"nivel":"1","minutos":20},{"id":11,"categoria":"ecologico","titulo":"Multa ambiental","mensaje":"La fiscalización detecta escombros de la obra botados cerca del río: multa de $30 M.","producto":"escrito_de_descargos","rutas":[{"ruta":"A","nombre":"Pagar y limpiar","efecto":{"dinero_millones":-40,"indicadores":{"ecologico":5}},"desencadena":{"tipo":"oportunidad","nivel":"oportunidad","mensaje":"Postular a un sello de obra limpia.","producto":"informe_de_decision","minutos":10,"si_bien":{"texto":"Postular con un informe","indicadores":{"social":10,"ecologico":5}},"si_mal":{"texto":"No postular","nota":"sin efecto"}}},{"ruta":"B","nombre":"Presentar descargos","efecto":{"nota":"si convencen, la multa baja a la mitad"},"desencadena":{"tipo":"conflicto","nivel":"2","mensaje":"La autoridad pide pruebas de los descargos.","producto":"escrito_de_descargos","minutos":30,"si_bien":{"texto":"Entregar un registro con evidencia","dinero_millones":-15,"resultado":"cierra la rama"},"si_mal":{"texto":"No tener pruebas","dinero_millones":-30,"indicadores":{"ecologico":-10},"resultado":"crisis"}}},{"ruta":"C","nombre":"Culpar al subcontratista","efecto":{"indicadores":{"social":-10,"ecologico":-5},"nota":"puede fallar","ajuste_v2":"ecológico -5 (equilibrio de categorías)"},"desencadena":{"tipo":"conflicto","nivel":"2","mensaje":"El subcontratista muestra que seguía órdenes de la empresa.","producto":"comunicado_publico","minutos":30,"si_bien":{"texto":"Reconocer el error y reparar","dinero_millones":-40,"indicadores":{"social":5},"resultado":"cierra la rama"},"si_mal":{"texto":"Insistir","indicadores":{"social":-20},"resultado":"crisis"}}}],"crisis":{"titulo":"Sumario sanitario","mensaje":"Se abre un proceso que puede cerrar la obra.","costo":"Multa de –$100 M","salida_buena":{"texto":"Plan de manejo de residuos aprobado","dinero_millones":-30,"indicadores":{"ecologico":15}},"salida_mala":{"texto":"Clausura temporal: –$10 M por clase","resultado":"intervencion"},"nivel":"3","producto":"acuerdo_escrito","minutos":45},"nivel":"1","minutos":20},{"id":12,"categoria":"ecologico","titulo":"Sequía de verano","mensaje":"Se restringe el uso de agua del canal durante enero y febrero.","producto":"plan_de_accion","rutas":[{"ruta":"A","nombre":"Comprar agua en camión aljibe","efecto":{"dinero_millones":-25,"indicadores":{"ecologico":-10},"ajuste_v2":"ecológico -10 (equilibrio de categorías)"},"desencadena":{"tipo":"conflicto","nivel":"2","mensaje":"Los vecinos critican que la empresa compre agua mientras a ellos les falta.","producto":"propuesta_de_acuerdo","minutos":30,"si_bien":{"texto":"Compartir el agua con el sector","dinero_millones":-15,"indicadores":{"social":15},"resultado":"cierra la rama"},"si_mal":{"texto":"Ignorar el reclamo","indicadores":{"social":-15},"resultado":"crisis"}}},{"ruta":"B","nombre":"Instalar riego por goteo y reutilizar agua","efecto":{"dinero_millones":-35,"indicadores":{"ecologico":15}},"desencadena":{"tipo":"oportunidad","nivel":"oportunidad","mensaje":"El municipio quiere copiar el sistema en las plazas.","producto":"plan_de_accion","minutos":10,"si_bien":{"texto":"Asesorar al municipio","dinero_millones":20,"indicadores":{"social":10}},"si_mal":{"texto":"No responder","nota":"sin efecto"}}},{"ruta":"C","nombre":"Pausar lo que usa agua","efecto":{"indicadores":{"economico":-10,"social":-5}},"desencadena":{"tipo":"conflicto","nivel":"2","mensaje":"La pausa retrasa compromisos con vecinos y clientes.","producto":"carta_formal","minutos":30,"si_bien":{"texto":"Nuevo calendario explicado a todos","indicadores":{"social":5},"resultado":"cierra la rama"},"si_mal":{"texto":"Pausar sin avisar","indicadores":{"social":-15},"resultado":"crisis"}}}],"crisis":{"titulo":"Conflicto por el agua","mensaje":"Agricultores y vecinos acusan a la empresa de quitarles agua del canal.","costo":"–$10 M por clase","salida_buena":{"texto":"Mesa del agua con acuerdo de turnos","dinero_millones":-20,"indicadores":{"social":15,"ecologico":10}},"salida_mala":{"texto":"Se prohíbe a la empresa usar el canal","resultado":"intervencion"},"nivel":"3","producto":"acuerdo_escrito","minutos":45},"nivel":"1","minutos":20}],"version":"2 · 3-12-2026","inicio":{"capital_millones":300,"indicadores":{"economico":60,"social":60,"ecologico":60},"escala":[0,100]},"contratos":{"nota":"Monto al 100 % de logro; se deposita monto × % de logro de la rúbrica. El dinero NO es la nota: la nota sale de la rúbrica.","umbral_bien_resuelto":0.6,"carpeta":[{"producto":"Ficha de postura","oa":[9,14],"millones":60},{"producto":"Resumen y evaluación del discurso de un rival","oa":[20],"millones":40},{"producto":"Ensayo breve o columna de opinión","oa":[14,15,17,18],"millones":90},{"producto":"Exposición en la audiencia pública","oa":[21,22],"millones":120}],"producto_de_evento":{"oportunidad":5,"1":10,"2":15,"3":20}},"seleccion_de_eventos":{"orden":["Si hay un evento hijo pendiente, sale ese.","Si no, decide el indicador más bajo: 0–24 crisis de esa categoría; 25–39 nivel 2; 40–60 nivel 1 (rama nueva de esa categoría).","Los tres indicadores en 61 o más: oportunidad de la categoría con menos eventos recibidos.","Equilibrio: si la categoría elegida es la misma del evento anterior y no está en crisis (25 o más), se pasa a la siguiente más baja.","Empate: gana la categoría de la que la empresa recibió menos eventos; si sigue el empate, al azar.","Sin ramas nuevas en la categoría: se repite la que vivió hace más tiempo.","El docente siempre puede cambiar el evento propuesto antes de enviarlo."],"eventos_sueltos":{"regla":"Para nivel 2, crisis u oportunidad sin rama previa, se toma una rama de esa categoría que la empresa aún no ha vivido y se entra directo al nivel pedido.","contexto":"Contexto: {mensaje del nivel 1} La empresa eligió: {nombre de la ruta}.","nivel_2":"Ruta B o C al azar, la que lleve a nivel 2.","oportunidad":"La ruta que lleva a oportunidad.","crisis":"Ruta B o C; el contexto agrega «No se resolvió: {mensaje del nivel 2}».","efectos":"En un evento suelto solo cuentan los efectos del nivel que se juega, no los de la ruta del contexto."}},"intervencion_y_disolucion":{"crisis_perdida":"Salida mala de una crisis: –$60 M, el indicador de esa categoría baja a 30 y la empresa queda «En intervención».","salir_de_intervencion":"Cualquier producto siguiente con 60 % de logro o más levanta la intervención.","disolucion":"Si pierde otra crisis estando en intervención y su saldo es menor a $100 M, el banco puede disolverla (lo confirma el docente).","integracion":"Sus integrantes se suman a otras empresas (máximo 7 por empresa). El banco deposita $30 M de aporte de integración a la empresa que recibe, por cada integrante. Conservan su bitácora y su evaluación individual.","simulacion":"Disueltas: 11 % de las empresas con logro medio de 50 %, 0,2 % con 65 %, 0 % con 80 %."},"salidas_de_la_app":{"gracia_segundos":10,"clase_millones_por_minuto":-1,"crisis_millones_por_minuto":-2,"crisis_social_por_minuto":-1,"cobro":"Por minuto iniciado fuera de la app, solo con la clase abierta.","pantalla":"Con la clase abierta la app mantiene la pantalla encendida (Wake Lock). Si el celular igual se bloquea, cuenta como salida después de la gracia.","equipos_compartidos":"Una tablet o un celular puede llevar varios roles de la misma empresa; la salida se cuenta una vez por equipo."},"banco":{"acceso":"Cuenta del docente en Firebase Authentication con la clave acordada. La clave no va escrita en el código de la app."}};
+'use strict';
+/* global CAT */
+// ---------- Constantes del juego (decisiones del docente, 3-12-2026) ----------
+const VERSION = '1.0 · etapa 1';
+const CLAVE = 'confines-capital-yo';
+const ROLES = ['Gerencia General', 'Estrategia y Asuntos Públicos', 'Estudios y Evidencia', 'Vocería y Relaciones Públicas', 'Marca y Marketing', 'Edición y Calidad'];
+const CORTO = ['Gerencia', 'Estrategia', 'Estudios', 'Vocería', 'Marca', 'Edición'];
+const CATS = ['economico', 'social', 'ecologico'];
+const NCAT = { economico: 'Económico', social: 'Social', ecologico: 'Ecológico' };
+const NNIV = { oportunidad: 'Oportunidad', '1': 'Nivel 1', '2': 'Nivel 2', '3': 'Crisis' };
+const MIN = { oportunidad: 10, '1': 20, '2': 30, '3': 45 };
+const PAGO_EVENTO = { oportunidad: 5, '1': 10, '2': 15, '3': 20 };
+const CAPITAL = 300, MAX_INTEGRANTES = 7, APORTE_INTEGRACION = 30, PERDIDA_CRISIS = 60, UMBRAL_DISOLUCION = 100;
+const GRACIA_MS = 10000;
+const EXIGENCIA = { oportunidad: 'Versión breve: tesis + 1 razón', '1': 'Estructura completa del producto', '2': 'Estructura completa + contraargumento y refutación', '3': 'Negociación oral + acuerdo escrito + defensa oral al azar' };
+const DECALOGO = [
+  ['Llegar a tiempo y marcar la entrada al inicio de la clase', 'Atraso sin justificación', 2, 5],
+  ['Tratarnos con respeto, dentro y fuera de la empresa', 'Burlas, insultos o descalificaciones', 10, 20],
+  ['Respetar los turnos de habla en reuniones y exposiciones', 'Interrumpir o hablar encima de otros', 3, 6],
+  ['Cumplir nuestro rol y aportar al producto del equipo', 'No aportar o dejarle el trabajo a otros', 5, 10],
+  ['Entregar textos escritos por nosotros y citar las fuentes', 'Copiar o entregar un texto hecho con IA', 20, 40],
+  ['Usar el celular solo para la app del juego durante la clase', 'Redes sociales, juegos u otras apps', 5, 10],
+  ['Cuidar la sala y los materiales', 'Dejar desorden o dañar materiales', 3, 6],
+  ['Competir con juego limpio frente a las otras empresas', 'Sabotear, mentir o difundir rumores', 10, 20],
+  ['Guardar la información reservada de nuestra empresa', 'Compartir el expediente reservado', 10, 20],
+  ['Cumplir plazos y acuerdos, incluidos los créditos', 'Entregar tarde o no pagar a tiempo', 5, 10]];
+const RUBRICAS = {
+  ficha: { nombre: 'Ficha de postura', monto: 60, crit: ['Tesis', 'Tres argumentos', 'Evidencia de la carpeta', 'Contraargumento', 'Refutación'] },
+  rival: { nombre: 'Resumen y evaluación de un rival', monto: 40, crit: ['Tesis del rival', 'Resumen de los argumentos', 'Evaluación de los argumentos', 'Hechos y opiniones', 'Pregunta o refutación'] },
+  ensayo: { nombre: 'Ensayo o columna de opinión', monto: 90, crit: ['Tesis y postura', 'Argumentos con datos propios', 'Contraargumento y refutación', 'Organización y cohesión', 'Ortografía y puntuación', 'Género y lector'] },
+  expo: { nombre: 'Exposición en la audiencia pública', monto: 120, crit: ['Tesis y argumentos', 'Respuesta a preguntas y objeciones', 'Voz, cuerpo y registro', 'Organización y tiempo'] },
+  plano: { nombre: 'Plano con memoria explicativa', monto: 60, crit: ['Decisiones justificadas con el expediente', 'Solución de los problemas descubiertos', 'Coherencia entre plano y memoria', 'Claridad y cohesión del texto'] },
+  campana: { nombre: 'Campaña publicitaria', monto: 60, crit: ['Análisis de la pieza del expediente', 'Mensaje y público', 'Honestidad frente al expediente', 'Texto breve, correcto y persuasivo'] }
+};
+// Descriptores por nivel, de 4 a 1 puntos (planificación del 21-12-2026)
+const DESCRIPTORES = {"ficha": [["Clara, precisa y defendible", "Clara pero general", "Confusa", "Sin tesis"], ["Tres argumentos pertinentes y distintos", "Tres, uno débil o repetido", "Dos argumentos", "Uno o ninguno"], ["Cada argumento con un dato o fuente de la carpeta", "La mayoría con evidencia", "Una evidencia", "Sin evidencia"], ["Anticipa la objeción más fuerte del rival", "Anticipa una objeción débil", "Objeción poco clara", "Sin contraargumento"], ["Responde la objeción con razones y datos", "Responde con razones sin datos", "Responde sin razones", "Sin refutación"]], "rival": [["La identifica con exactitud", "La identifica de forma aproximada", "La confunde con un argumento", "No la identifica"], ["Resume todos los argumentos con fidelidad", "Resume la mayoría", "Resume uno o con errores", "Sin resumen"], ["Juzga la solidez de cada argumento con razones", "Juzga algunos con razones", "Opina sin razones", "No evalúa"], ["Distingue hechos y opiniones con ejemplos", "Distingue con un error", "Los confunde a menudo", "No distingue"], ["Formula una pregunta o refutación que pone a prueba la tesis", "Pregunta pertinente pero débil", "Pregunta poco relacionada", "Sin pregunta"]], "ensayo": [["Tesis clara y postura sostenida en todo el texto", "Tesis clara con algún desvío", "Postura confusa", "Sin postura"], ["Argumentos con datos de la empresa y de fuentes", "Argumentos con pocos datos", "Argumentos sin datos", "Sin argumentos"], ["Integra y refuta una objeción relevante", "Integra una objeción con refutación débil", "Menciona una objeción sin refutarla", "No los incluye"], ["Introducción, desarrollo y conclusión; usa encapsuladores y nominalizaciones", "Estructura completa con poca correferencia", "Falta una parte o hay repeticiones", "Sin estructura"], ["Sin errores; coma, punto y coma y dos puntos bien usados", "Hasta 2 errores", "Varios errores", "Errores que dificultan la comprensión"], ["Respeta el género y adecua el registro al lector", "Respeta el género con registro desigual", "Rasgos del género poco claros", "No corresponde al género"]], "expo": [["Tesis clara con argumentos y evidencia sólida", "Tesis clara con evidencia parcial", "Argumentos sin evidencia", "Sin tesis reconocible"], ["Responde con fundamentos y sin descalificar", "Responde con fundamentos parciales", "Responde sin fundamentar", "No responde o descalifica"], ["Volumen, gestos y registro formal adecuados", "Adecuados en la mayor parte", "Problemas que dificultan seguirla", "No se entiende"], ["Orden claro y dentro del tiempo", "Orden claro con desajuste de tiempo", "Desordenada", "Sin orden ni control del tiempo"]], "plano": [["Cada decisión del plano cita el documento que la respalda", "La mayoría cita un documento", "Una o dos lo citan", "Sin respaldo en el expediente"], ["Muestra y explica cómo resuelve los dos problemas y qué hace con la oportunidad", "Resuelve los dos problemas con una explicación parcial", "Resuelve uno", "No aborda ninguno"], ["Todo lo dibujado se explica y todo lo explicado se ve", "Hay una diferencia menor", "Hay varias diferencias", "Plano y memoria no se relacionan"], ["Ideas ordenadas, conectadas y fáciles de seguir", "Se entiende, con algún salto o repetición", "Cuesta seguirlo", "No se entiende"]], "campana": [["Explica qué promete, qué oculta y a quién se dirige, con ejemplos", "Explica dos de los tres aspectos con ejemplos", "Describe la pieza sin analizarla", "Sin análisis"], ["Mensaje claro, pensado para un público definido", "Mensaje claro y público general", "Mensaje confuso o sin público", "Sin mensaje reconocible"], ["Todo lo que afirma se puede comprobar y no esconde los problemas", "Lo que afirma es cierto, pero omite un problema", "Exagera un dato", "Contradice el expediente"], ["Breve, sin errores y con un recurso persuasivo bien usado", "Breve, con uno o dos errores", "Extenso o con varios errores", "No persuade o no se entiende"]]};
+// Las seis empresas de la planificación de la unidad: se pueden crear de una vez en Configuración.
+const EMPRESAS0 = [['Raíz Sur Ltda.', 'A'], ['Altamira Inversiones', 'B'], ['Ciclo Verde', 'C'], ['Tierra Viva', 'D'], ['Sol de Angol', 'E'], ['Salud Malleco', 'F']];
+const PROYECTOS = ['A · Parque Ribereño La Peta', 'B · Condominio Mirador del Picoiquén', 'C · Punto Limpio Comunal', 'D · Huerta y Vivero Comunitario', 'E · Parque Solar Comunitario', 'F · Centro de Salud Comunitario', 'G · Supermercado y locales comerciales', 'H · Centro Juvenil Deportivo y Cultural', 'I · Planta de Áridos y Hormigón', 'J · Viviendas del Comité Nuevo Amanecer'];
+const EVS = {}; CAT.eventos.forEach(e => { EVS[e.id] = e; });
+const PRIMEROS = [1, 5, 9, 2, 6, 10, 3, 7, 11, 4, 8, 12]; // primer evento distinto por empresa
+
+// ---------- Utilidades ----------
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+const miles = n => String(Math.abs(Math.round(n))).replace(/\B(?=(\d{3})+$)/g, '.');
+const M = n => (n < 0 ? '−' : '') + '$' + miles(n) + ' M';
+const MS = n => (n < 0 ? '−' : '+') + '$' + miles(n) + ' M';
+const pct = x => Math.round(x * 100) + ' %';
+const mmss = s => { s = Math.max(0, Math.round(s)); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); };
+const hora = ts => new Date(ts).toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' });
+const fecha = ts => new Date(ts).toLocaleDateString('es-CL', { day: 'numeric', month: 'short' }) + ' ' + hora(ts);
+const signo = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v);
+function h32(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+const producto = id => CAT.productos_de_clase[id] || { nombre: id, pasos: [] };
+
+// ---------- Datos compartidos (D) y de esta pestaña (S) ----------
+let D = { semana: 1, clase: { abierta: false }, empresas: [], movs: [], dec: [], creditos: [], sanciones: [], firmas: {}, entradas: {}, fuera: {}, sinSenal: {}, equipos: {}, salidas: [], aviso: {}, noticias: [], base: {}, indice: [{ semana: 1, valor: 100 }], cerradas: {}, pub: null };
+const S = (() => { let s = {}; try { s = JSON.parse(localStorage.getItem(CLAVE) || '{}'); } catch (e) { s = {}; } return s; })();
+function guardarS() { try { localStorage.setItem(CLAVE, JSON.stringify(S)); } catch (e) { /* solo memoria */ } }
+
+// ---------- Consultas ----------
+const emp = id => D.empresas.find(e => e.id === id);
+const saldo = id => D.movs.filter(m => m.emp === id).reduce((a, m) => a + m.monto, 0);
+const presentes = id => { const c = D.clase.id && D.entradas[D.clase.id]; return c && c[id] ? Object.keys(c[id]).map(Number) : []; };
+const integrantes = e => (e.n || 6) + e.integrados.length;
+
+// ---------- Noticiero del mercado: titulares sin montos, rutas ni evaluaciones ----------
+function noticia(empId, tipo, texto) {
+  D.noticias.push({ id: uid(), emp: empId, tipo, texto, ts: ahora(), semana: D.semana });
+  if (D.noticias.length > 120) D.noticias = D.noticias.slice(-120);
+}
+const deuda = id => D.creditos.filter(x => x.emp === id && x.estado === 'vigente').reduce((t, x) => t + x.monto, 0);
+const patrimonio = id => saldo(id) - deuda(id); // un crédito no es una ganancia
+const variacion = id => { if (D.pub) return ((D.pub.emps || {})[id] || {}).v || 0; const b0 = D.base[id] == null ? CAPITAL : D.base[id]; return (patrimonio(id) - b0) / Math.max(100, Math.abs(b0)); };
+function variacionIndice() { if (D.pub) return D.pub.vi || 0; // solo empresas vigentes: una disolución no hunde el índice
+  const vivas = D.empresas.filter(e => e.estado !== 'dis'); if (!vivas.length) return 0;
+  const b0 = vivas.reduce((t, e) => t + (D.base[e.id] == null ? CAPITAL : D.base[e.id]), 0);
+  return (vivas.reduce((t, e) => t + patrimonio(e.id), 0) - b0) / Math.max(100, Math.abs(b0));
+}
+const valorIndice = () => D.pub ? D.pub.ix || 100 : D.indice[D.indice.length - 1].valor * (1 + variacionIndice());
+// ---------- Reloj de la alerta: se pausa con la clase cerrada ----------
+const finDe = x => (x.restante != null ? ahora() + x.restante : x.inicio + x.minutos * 60000);
+function pausarRelojes() { D.empresas.forEach(e => { const x = e.activo; if (x && x.restante == null) x.restante = Math.max(0, finDe(x) - ahora()); }); }
+function reanudarRelojes() { D.empresas.forEach(e => { const x = e.activo; if (x && x.restante != null) { x.inicio = ahora() + x.restante - x.minutos * 60000; x.restante = null; } }); }
+
+// ---------- Salidas de la app: cada una tiene una llave y se cobra una sola vez ----------
+function cobrar(id, llave, roles, desde, hasta) {
+  if (D.salidas.some(x => x.emp === id && x.k === llave)) return; D.salidas.push({ emp: id, k: llave });
+  const e = emp(id), ms = Math.min(hasta - desde, 90 * 60000);
+  if (!e || e.estado === 'dis' || ms <= GRACIA_MS) return;
+  const min = Math.ceil(ms / 60000), crisis = !!(e.activo && e.activo.nivel === '3');
+  mov(id, 'salida', -(crisis ? 2 : 1) * min, 'Salida de la app: ' + min + ' min' + (crisis ? ' en crisis' : '') + ' (' + roles.map(r => CORTO[r]).join(', ') + ')');
+  if (crisis) e.ind.social = Math.max(0, e.ind.social - min);
+}
+
+// ---------- Movimientos y efectos ----------
+function mov(empId, tipo, monto, motivo, rol, extra) {
+  if (!monto) return;
+  D.movs.push({ id: uid(), emp: empId, tipo, monto: Math.round(monto), motivo, rol: rol == null ? null : rol, ts: ahora(), ...(extra || {}) });
+}
+function aplicar(e, ef, motivo, tipo) {
+  const partes = [];
+  if (!ef) return '';
+  const d = ef.dinero_millones || 0;
+  if (d) { mov(e.id, tipo || 'evento', d, motivo); partes.push(MS(d)); }
+  Object.entries(ef.indicadores || {}).forEach(([k, v]) => {
+    e.ind[k] = Math.max(0, Math.min(100, e.ind[k] + v)); partes.push(NCAT[k] + ' ' + signo(v));
+  });
+  if (ef.nota && ef.nota !== 'sin efecto') partes.push(ef.nota);
+  return partes.join(' · ') || 'sin efecto';
+}
+
+// ---------- Motor de selección de eventos (catálogo v2) ----------
+function azar(e, k, n) { return n ? h32(e.id + ':' + e.vividas.length + ':' + k) % n : 0; }
+function proponer(e) {
+  if (e.estado === 'dis') return null;
+  if (e.pendiente) {
+    const ev = EVS[e.pendiente.ev];
+    if (e.pendiente.crisis) return { ev: ev.id, nivel: '3', padre: e.pendiente.padre, hijo: true };
+    const r = ev.rutas.find(x => x.ruta === e.pendiente.ruta);
+    return { ev: ev.id, nivel: r.desencadena.nivel, ruta: r.ruta, padre: e.pendiente.padre, hijo: true };
+  }
+  if (!e.vividas.length) return { ev: PRIMEROS[e.i % PRIMEROS.length], nivel: '1' };
+  let cat, nivel;
+  const desempate = (a, b) => e.recibidos[a] - e.recibidos[b] || azar(e, a, 97) - azar(e, b, 97);
+  if (CATS.every(c => e.ind[c] >= 61)) { nivel = 'oportunidad'; cat = CATS.slice().sort(desempate)[0]; }
+  else {
+    const orden = CATS.slice().sort((a, b) => e.ind[a] - e.ind[b] || desempate(a, b));
+    cat = orden[0];
+    if (cat === e.ultimaCat && e.ind[cat] >= 25) cat = orden[1]; // equilibrio: no repetir categoría salvo en crisis
+    const v = e.ind[cat]; nivel = v < 25 ? '3' : v < 40 ? '2' : '1'; // 40 o más: rama nueva de nivel 1
+  }
+  return proponerEn(e, cat, nivel);
+}
+function proponerEn(e, cat, nivel, evId) {
+  const deCat = CAT.eventos.filter(x => x.categoria === cat);
+  let ev;
+  if (evId) ev = EVS[evId];
+  else {
+    const nuevas = deCat.filter(x => !e.vividas.includes(x.id));
+    ev = nuevas.length ? nuevas[azar(e, 'ev', nuevas.length)]
+      : deCat.slice().sort((a, b) => e.vividas.lastIndexOf(a.id) - e.vividas.lastIndexOf(b.id))[0];
+  }
+  if (nivel === '1') return { ev: ev.id, nivel };
+  if (nivel === 'oportunidad') {
+    const r = ev.rutas.find(x => x.desencadena && x.desencadena.nivel === 'oportunidad');
+    return { ev: ev.id, nivel, ruta: r.ruta, suelto: true };
+  }
+  const n2 = ev.rutas.filter(x => x.desencadena && x.desencadena.nivel === '2');
+  const r = n2[azar(e, 'r' + nivel, n2.length)];
+  return { ev: ev.id, nivel, ruta: r.ruta, suelto: true };
+}
+function propuestaDe(e) { return e.propuesta || proponer(e); }
+function describir(p) {
+  if (!p) return '—';
+  const ev = EVS[p.ev];
+  if (p.nivel === '1') return ev.titulo;
+  if (p.nivel === '3') return ev.crisis.titulo;
+  return ev.rutas.find(r => r.ruta === p.ruta).desencadena.mensaje;
+}
+
+function armarEvento(e, p) {
+  const ev = EVS[p.ev];
+  const a = { uid: uid(), ev: ev.id, nivel: p.nivel, cat: ev.categoria, inicio: ahora(), minutos: MIN[p.nivel], votos: {}, paso: 1, padre: p.padre || null, suelto: !!p.suelto, ruta: p.ruta || null, rutaElegida: null };
+  let r = null;
+  if (p.ruta) r = ev.rutas.find(x => x.ruta === p.ruta);
+  if (p.nivel === '1') { a.titulo = ev.titulo; a.mensaje = ev.mensaje; a.producto = ev.producto; a.fase = 'ruta'; a.costo = ev.costo_inmediato || ''; }
+  else if (p.nivel === '3') { a.titulo = ev.crisis.titulo; a.mensaje = ev.crisis.mensaje; a.producto = 'acuerdo_escrito'; a.fase = 'producto'; a.costo = ev.crisis.costo || ''; }
+  else { a.titulo = r.desencadena.mensaje; a.mensaje = r.desencadena.mensaje; a.producto = r.desencadena.producto; a.fase = 'producto'; a.costo = ''; }
+  if (p.suelto && r) {
+    a.contexto = 'Contexto: ' + ev.mensaje + ' La empresa eligió: ' + r.nombre + '.' + (p.nivel === '3' ? ' No se resolvió: ' + r.desencadena.mensaje : '');
+  }
+  return a;
+}
+function dejarPendiente(e, x) { if (e.pendiente) e.cola.push(e.pendiente); e.pendiente = x; }
+function lanzar(e, p) {
+  if (!p || e.activo || e.estado === 'dis') return false;
+  const a = armarEvento(e, p);
+  e.activo = a; e.propuesta = null; e.ultimaCat = a.cat;
+  if (p.hijo) e.pendiente = e.cola.shift() || null; // la continuación de una rama no cuenta como evento nuevo
+  else { e.vividas.push(a.ev); e.recibidos[a.cat]++; }
+  const fijo = /^(?:Multa de )?–\$(\d+) M$/.exec(a.costo || '');
+  if (fijo) { mov(e.id, 'evento', -Number(fijo[1]), 'Costo inmediato: ' + a.titulo); a.costoAplicado = -Number(fijo[1]); }
+  D.aviso[e.id] = a.uid;
+  noticia(e.id, a.nivel === '3' ? 'crisis' : a.nivel === 'oportunidad' ? 'oportunidad' : 'evento',
+    a.nivel === '3' ? e.nombre + ' entra en crisis: ' + a.titulo
+      : a.nivel === 'oportunidad' ? 'Se abre una oportunidad para ' + e.nombre + ': ' + a.titulo.replace(/\.$/, '')
+        : a.nivel === '2' ? 'Se complica el escenario para ' + e.nombre + ': ' + a.titulo.replace(/\.$/, '')
+          : e.nombre + ' enfrenta un nuevo frente: ' + a.titulo);
+  return true;
+}
+
+// ---------- Letra visible de cada ruta: cambia por empresa, para que «la A» no sea siempre la conveniente ----------
+function rutasVistas(e, ev) { const o = ['012', '120', '201', '021', '210', '102'][(h32(ev.id + ':' + e.id) >>> 9) % 6]; return [...o].map(i => ev.rutas[i]); }
+const letraVista = (e, evId, ruta) => 'ABC'[rutasVistas(e, EVS[evId]).findIndex(x => x.ruta === ruta)] || '';
+
+// ---------- Votación de la ruta ----------
+function estadoVotos(e) {
+  const a = e.activo; const pres = presentes(e.id);
+  const base = pres.length ? pres : Object.keys(a.votos).map(Number);
+  const votos = base.map(r => a.votos[r]).filter(Boolean);
+  const todos = base.length > 0 && base.every(r => a.votos[r]);
+  const acuerdo = todos && votos.every(v => v === votos[0]);
+  return { base, todos, acuerdo, letra: acuerdo ? votos[0] : null };
+}
+function confirmarRuta(e, letra, porGerencia) {
+  const a = e.activo; if (!a || a.fase !== 'ruta') return false; // ya la confirmó otro equipo
+  const ev = EVS[a.ev]; const r = ev.rutas.find(x => x.ruta === letra);
+  a.rutaElegida = letra; a.fase = 'producto'; a.paso = 4; a.porGerencia = !!porGerencia;
+  a.efectoRuta = aplicar(e, r.efecto, 'Ruta ' + letraVista(e, a.ev, letra) + ' · ' + r.nombre);
+  return true;
+}
+
+// ---------- Listas de cotejo de los productos de evento ----------
+function listaCotejo(a) {
+  if (a.nivel === 'oportunidad') return ['Tesis clara', 'Una razón que la sostiene', 'Un dato de la carpeta o de la bitácora'];
+  const p = producto(a.producto);
+  const items = [];
+  if (a.nivel === '3') items.push('Negociación oral realizada entre las partes');
+  p.pasos.forEach(x => items.push(x));
+  items.push('Usa un dato de la carpeta o de la bitácora');
+  if (a.nivel === '2') items.push('Contraargumento', 'Refutación');
+  if (a.nivel === '3') items.push('Defensa oral: explica el acuerdo con sus palabras', 'Defensa oral: da una razón con un dato del caso', 'Defensa oral: responde una pregunta');
+  return items;
+}
+
+// ---------- Cerrar un evento con la evaluación del producto ----------
+function cerrarEvento(e, logro, opciones) {
+  const a = e.activo; const ev = EVS[a.ev]; const bien = logro >= 0.6;
+  opciones = opciones || {};
+  const pago = Math.round(PAGO_EVENTO[a.nivel] * logro);
+  mov(e.id, 'contrato', pago, 'Producto de evento: ' + producto(a.producto).nombre + ' (' + pct(logro) + ')');
+  const nodo = { uid: a.uid, emp: e.id, padre: a.padre, ev: a.ev, nivel: a.nivel, cat: a.cat, titulo: a.titulo, contexto: a.contexto || '', producto: a.producto, ruta: a.rutaElegida, efectoRuta: a.efectoRuta || '', logro, bien, ts: ahora(), resultado: '', efectos: '' };
+  let res = '';
+  if (a.nivel === '1') {
+    const r = ev.rutas.find(x => x.ruta === a.rutaElegida);
+    if (r && r.desencadena) dejarPendiente(e, { ev: ev.id, ruta: r.ruta, padre: a.uid });
+    res = bien ? 'Bien resuelto' : 'Producto bajo 60 %';
+  } else if (a.nivel === '3') {
+    if (bien) { nodo.efectos = aplicar(e, ev.crisis.salida_buena, 'Crisis superada: ' + ev.crisis.salida_buena.texto); res = 'Crisis superada'; }
+    else if (opciones.disolver) { e.estado = 'dis'; e.pendiente = null; e.cola = []; D.creditos.forEach(x => { if (x.emp === e.id && !['pagado', 'impago', 'rechazado'].includes(x.estado)) x.estado = 'cancelado'; }); res = 'Empresa disuelta'; nodo.efectos = ev.crisis.salida_mala.texto; }
+    else {
+      mov(e.id, 'evento', -PERDIDA_CRISIS, 'Crisis perdida: ' + ev.crisis.salida_mala.texto);
+      e.ind[a.cat] = Math.min(e.ind[a.cat], 30); e.estado = 'int';
+      res = 'En intervención'; nodo.efectos = MS(-PERDIDA_CRISIS) + ' · ' + NCAT[a.cat] + ' a 30 · ' + ev.crisis.salida_mala.texto;
+    }
+  } else {
+    const r = ev.rutas.find(x => x.ruta === a.ruta); const d = r.desencadena; const s = bien ? d.si_bien : d.si_mal;
+    nodo.efectos = (s.texto ? s.texto + ': ' : '') + aplicar(e, s, (bien ? 'Bien resuelto: ' : 'Mal resuelto: ') + (s.texto || a.titulo));
+    if (!bien && s.resultado === 'crisis') { dejarPendiente(e, { ev: ev.id, crisis: true, padre: a.uid }); res = 'Se abre una crisis'; }
+    else res = bien ? 'Bien resuelto' : 'Mal resuelto';
+  }
+  if (bien && e.estado === 'int') { e.estado = 'op'; noticia(e.id, 'bueno', e.nombre + ' sale de la intervención del banco'); } // un producto con 60 % o más la levanta
+  const N = {
+    'Crisis superada': ['bueno', e.nombre + ' supera la crisis «' + a.titulo + '»'],
+    'En intervención': ['malo', e.nombre + ' queda en intervención del banco tras la crisis «' + a.titulo + '»'],
+    'Empresa disuelta': ['malo', e.nombre + ' se disuelve: sus integrantes se sumarán a otras empresas'],
+    'Se abre una crisis': ['malo', e.nombre + ' no logra contener el conflicto'],
+    'Mal resuelto': ['malo', a.nivel === 'oportunidad' ? e.nombre + ' deja pasar la oportunidad' : e.nombre + ' no logra resolver el conflicto'],
+    'Bien resuelto': a.nivel === '1' ? null : ['bueno', a.nivel === 'oportunidad' ? e.nombre + ' aprovecha la oportunidad' : e.nombre + ' resuelve el conflicto']
+  }[res];
+  if (N) noticia(e.id, N[0], N[1]);
+  nodo.resultado = res; nodo.pago = pago;
+  D.dec.push(nodo); e.activo = null; e.propuesta = null;
+  return nodo;
+}
+function levantarIntervencion(e, l) { if (l >= 0.6 && e.estado === 'int') { e.estado = 'op'; noticia(e.id, 'bueno', e.nombre + ' sale de la intervención del banco'); } }
+const depositoVigente = (id, prod) => D.movs.find(x => x.emp === id && x.prod === prod && !x.anulado);
+function puedeDisolver(e) { return e.estado === 'int' && patrimonio(e.id) < UMBRAL_DISOLUCION; }
+
+// ---------- Créditos ----------
+function cobrarCreditos(id) {
+  const hechos = [];
+  D.creditos.filter(c => c.emp === id && c.estado === 'vigente' && c.vence <= D.semana).forEach(c => {
+    const e = emp(c.emp); const s = saldo(c.emp);
+    const interes = Math.round(Math.max(0, s) * c.pctFinal / 100);
+    const total = c.monto + interes;
+    if (s >= total) { mov(c.emp, 'credito', -c.monto, 'Devolución del crédito'); mov(c.emp, 'interes', -interes, 'Interés del crédito (' + c.pctFinal + ' % del dinero total)'); c.estado = 'pagado'; hechos.push(e.nombre + ': pagó ' + M(total)); }
+    else {
+      mov(c.emp, 'credito', -c.monto, 'Devolución del crédito (impago)');
+      mov(c.emp, 'interes', -Math.round((c.monto + interes) * 0.1) - interes, 'Interés y recargo del 10 % por no pagar a tiempo');
+      e.ind.economico = Math.max(0, e.ind.economico - 10); c.estado = 'impago'; hechos.push(e.nombre + ': no alcanzó a pagar; recargo y Económico −10');
+    }
+  });
+  return hechos;
+}
+
+/* global D, Red, CONFIG, emp, uid, S, CAPITAL, CLASES_MAX, guardarS, render, toast, patrimonio, variacion, variacionIndice, valorIndice, confirmarRuta, otorgar, mov, noticia, cobrar, cobrarCreditos */
+// ================= Datos en línea =================
+// raw es la copia en vivo de Firebase; D se arma desde raw y es lo que usan las pantallas y el motor.
+// st/{empresa}.j lo escribe solo el banco (en transacción). in/{empresa} lo escriben los celulares.
+let raw = { pub: null, st: {}, in: {} };
+let desfase = 0, conectado = false, listo = false, bajas = [], cursoOido = null;
+const ahora = () => Date.now() + desfase;
+const CURSOS = [['1a', '1° A'], ['1b', '1° B'], ['1c', '1° C']];
+const nombreCurso = c => (CURSOS.find(x => x[0] === c) || ['', ''])[1];
+const ruta_ = (...p) => ['c', S.curso, ...p].join('/');
+const lista = o => Object.entries(o || {});
+
+function estadoInicial(id, nombre, proyecto, codigo, i, n) {
+  return { e: { id, nombre, proyecto, codigo, i, n: n || 6, ind: { economico: 60, social: 60, ecologico: 60 }, estado: 'op', recibidos: { economico: 0, social: 0, ecologico: 0 }, vividas: [], ultimaCat: null, pendiente: null, cola: [], activo: null, propuesta: null, integrados: [], destinoDe: {}, destinoCod: {}, aviso: null },
+    movs: [{ id: uid(), emp: id, tipo: 'capital', monto: CAPITAL, motivo: 'Capital inicial', rol: null, ts: ahora() }], dec: [], san: [], cre: {}, sal: [], base: CAPITAL };
+}
+const empaca = o => ({ j: JSON.stringify(o), act: o.e.activo ? o.e.activo.uid : '', fase: o.e.activo ? o.e.activo.fase : '' });
+
+// Arma D. Con paraMotor=true no adelanta la ruta que el banco todavía no procesa.
+function componer(fuente, paraMotor) {
+  const pub = fuente.pub || {}, clase = pub.clase || {};
+  const d = { semana: pub.sem || 1, clase: { abierta: !!clase.abierta, id: clase.id || null, desde: clase.desde || null }, empresas: [], movs: [], dec: [], creditos: [], sanciones: [], firmas: {}, entradas: {}, fuera: {}, sinSenal: {}, equipos: {}, salidas: [], aviso: {}, noticias: lista(pub.not).map(([id, n]) => ({ id, ...n })).sort((a, b) => a.ts - b.ts), base: {}, indice: pub.ind || [{ semana: 1, valor: 100 }], cerradas: {}, pub: S.modo === 'empresa' ? pub : null };
+  const cl = d.clase.id; if (cl) { d.entradas[cl] = {}; d.cerradas[cl] = {}; }
+  Object.values(fuente.st || {}).forEach(x => {
+    if (!x || !x.j) return; const o = JSON.parse(x.j), e = o.e, id = e.id, en = (fuente.in || {})[id] || {};
+    d.empresas.push(e); d.movs.push(...o.movs); d.dec.push(...o.dec); d.base[id] = o.base; d.aviso[id] = e.aviso; d.salidas.push(...o.sal.map(k => ({ emp: id, k })));
+    if (e.activo) {
+      const a = e.activo; a.votos = { ...((en.vot || {})[a.uid] || {}) }; if (a.fase === 'ruta') a.paso = (en.paso || {})[a.uid] || 1;
+      const c = (en.conf || {})[a.uid];
+      if (c && a.fase === 'ruta' && !paraMotor) { a.fase = 'producto'; a.rutaElegida = c.r; a.porGerencia = !!c.g; a.paso = 4; a.efectoRuta = 'El banco está registrando el efecto…'; }
+    }
+    d.firmas[id] = { ...(en.fir || {}) };
+    lista(en.cred).forEach(([k, c]) => {
+      const z = o.cre[k] || {}; let est = z.estado || 'pendiente';
+      const rep = (en.rep || {})[k]; if (est === 'contraoferta' && rep) est = 'replica';
+      d.creditos.push({ id: k, emp: id, monto: c.monto, pct: c.pct, uso: c.uso, tesis: c.tesis, r1: c.r1, r2: c.r2, ts: c.ts, ...z, estado: est, replica: rep ? rep.t : null, acepta: !!(en.ace || {})[k] });
+    });
+    o.san.forEach(s => { const p = (en.ape || {})[s.id]; d.sanciones.push({ ...s, apelacion: s.ape ? { texto: p ? p.t : '', estado: s.ape } : p ? { texto: p.t, estado: 'pendiente', ts: p.ts } : null }); });
+    d.equipos[id] = lista(en.eq).map(([u, q]) => ({ uid: u, roles: Object.keys(q.rol || {}).map(Number), t: q.t, enClase: !!cl && q.cl === cl, con: q.con !== false, fu: q.fu || null, cerr: !!q.cerr }));
+    d.equipos[id].filter(q => q.enClase).forEach(q => {
+      const m = q.cerr ? 'cerradas' : 'entradas'; const t = d[m][cl][id] = d[m][cl][id] || {};
+      if (q.cerr) q.roles.forEach(r => { t[r] = q.t; });
+      else if (q.con || q.fu) { q.roles.forEach(r => { t[r] = q.t; }); if (q.fu) d.fuera[q.uid] = { emp: id, roles: q.roles, desde: q.fu }; }
+      else d.sinSenal[q.uid] = { emp: id, roles: q.roles };
+    });
+  });
+  d.empresas.sort((a, b) => a.i - b.i); d.movs.sort((a, b) => a.ts - b.ts); d.creditos.sort((a, b) => a.ts - b.ts); d.sanciones.sort((a, b) => a.ts - b.ts);
+  if (S.modo === 'empresa') lista(pub.emps).forEach(([id, x]) => { if (!d.empresas.some(e => e.id === id)) d.empresas.push({ id, nombre: x.n, proyecto: x.p, estado: x.e, i: x.i, ajena: true }); });
+  d.empresas.sort((a, b) => a.i - b.i);
+  return d;
+}
+function separar(id) {
+  const e = JSON.parse(JSON.stringify(emp(id))); if (e.activo) { e.activo.votos = {}; if (e.activo.fase === 'ruta') e.activo.paso = 1; }
+  e.aviso = D.aviso[id] || null;
+  const cre = {}; D.creditos.filter(c => c.emp === id && c.estado !== 'pendiente').forEach(c => { cre[c.id] = { estado: c.estado === 'replica' ? 'contraoferta' : c.estado, contra: c.contra || null, pctFinal: c.pctFinal == null ? null : c.pctFinal, vence: c.vence || null }; });
+  return empaca({ e, movs: D.movs.filter(m => m.emp === id), dec: D.dec.filter(n => n.emp === id), cre, base: D.base[id], sal: D.salidas.filter(s => s.emp === id).map(s => s.k),
+    san: D.sanciones.filter(s => s.emp === id).map(({ apelacion, ape, ...s }) => ({ ...s, ape: apelacion && apelacion.estado !== 'pendiente' ? apelacion.estado : null })) });
+}
+
+// Operación del banco: corre fn sobre los datos más frescos y guarda todo o nada. Si otro celular escribió antes, se repite sola.
+async function op(ids, fn, texto) {
+  ids = Array.isArray(ids) ? ids : [ids]; const uno = ids.length === 1; let err = null, res, nots = [], antes = {}, desp = {};
+  if (!conectado) throw new Error('Sin conexión: no se guardó. Reintenta cuando vuelva la señal.');
+  const ok = await Red.tx(uno ? ruta_('st', ids[0]) : ruta_('st'), cur => {
+    if (cur == null) return cur; // primera pasada sin datos: Firebase la repite con los del servidor
+    err = null; nots = []; antes = {}; desp = {}; const vivo = D;
+    try {
+      const st = uno ? { ...raw.st, [ids[0]]: cur } : cur;
+      D = componer({ ...raw, st }, true); const previas = new Set(D.noticias.map(n => n.id));
+      res = fn(); if (res === false) return undefined;
+      const sal = Object.fromEntries(ids.map(i => [i, separar(i)])); nots = D.noticias.filter(n => !previas.has(n.id));
+      ids.forEach(i => { antes[i] = (uno ? cur : cur[i]).j; desp[i] = sal[i].j; });
+      return uno ? sal[ids[0]] : { ...cur, ...sal };
+    } catch (e) { err = e; return undefined; } finally { D = vivo; }
+  });
+  if (err) throw err; if (!ok) return false;
+  await publicar(nots);
+  if (texto) await Red.poner(ruta_('bk', 'u'), { txt: texto, ts: ahora(), antes, desp, nots: nots.map(n => n.id) });
+  return res === undefined ? true : res;
+}
+async function publicar(nots) { // lo único que ven las demás empresas
+  const vivo = D; let c;
+  try {
+    D = componer(raw, true);
+    c = { emps: Object.fromEntries(D.empresas.map(e => [e.id, { n: e.nombre, p: e.proyecto, e: e.estado, i: e.i, v: e.estado === 'dis' ? 0 : Number(variacion(e.id).toFixed(4)) }])), vi: Number(variacionIndice().toFixed(5)), ix: Number(valorIndice().toFixed(3)) };
+  } finally { D = vivo; }
+  (nots || []).forEach(({ id, ...n }) => { c['not/' + id] = { emp: n.emp || null, tipo: n.tipo, texto: n.texto, ts: n.ts, semana: n.semana }; });
+  const viejas = lista((raw.pub || {}).not).sort((a, b) => a[1].ts - b[1].ts); viejas.slice(0, Math.max(0, viejas.length - 120)).forEach(([k]) => { c['not/' + k] = null; });
+  await Red.cambiar(ruta_('pub'), c);
+}
+async function deshacer() {
+  const u = raw.bk && raw.bk.u; if (!u) throw new Error('No hay nada que deshacer.');
+  const ids = Object.keys(u.antes); let choca = false;
+  const ok = await Red.tx(ruta_('st'), cur => { if (cur == null) return cur; choca = ids.some(i => !cur[i] || cur[i].j !== u.desp[i]); if (choca) return undefined; const n = { ...cur }; ids.forEach(i => { n[i] = empaca(JSON.parse(u.antes[i])); }); return n; });
+  if (!ok) throw new Error(choca ? 'Ya hubo cambios después de esa acción. Corrígela con un ajuste manual.' : 'No se pudo deshacer. Reintenta.');
+  await Red.cambiar(ruta_('pub', 'not'), Object.fromEntries((u.nots || []).map(k => [k, null]))); await publicar(); await Red.poner(ruta_('bk', 'u'), null);
+  return u.txt;
+}
+
+// ---------- Escuchas ----------
+let tPintar = null, tAuto = null, enPausa = false; // la pausa evita cobrar con datos a medio cambiar
+function llego() { D = componer(raw); if (S.modo === 'banco') { clearTimeout(tAuto); tAuto = setTimeout(auto, 120); } clearTimeout(tPintar); tPintar = setTimeout(() => render(), 40); }
+function callar() { bajas.forEach(f => f()); bajas = []; cursoOido = null; raw = { pub: null, st: {}, in: {} }; listo = false; D = componer(raw); }
+function oirBanco() {
+  if (cursoOido === S.curso && bajas.length) return; callar(); cursoOido = S.curso; const faltan = new Set(['pub', 'st', 'in', 'bk']);
+  ['pub', 'st', 'in', 'bk'].forEach(k => bajas.push(Red.oir(ruta_(k), v => { raw[k] = v || (k === 'pub' ? null : {}); faltan.delete(k); listo = !faltan.size; if (listo) llego(); }, () => toast('Firebase no autorizó a esta cuenta como banco. Revisa las reglas.', true))));
+}
+function oirEmpresa() {
+  callar(); cursoOido = S.curso; const e = S.emp, faltan = new Set(['pub', 'st', 'in']);
+  const mal = () => { if (S.modo !== 'empresa') return; dejarEmpresa(); toast('Este equipo ya no tiene acceso a la empresa. Pide el código al banco.', true); location.hash = '#inicio'; render(true); };
+  const pon = (k, v) => { if (k === 'pub') raw.pub = v; else raw[k] = v ? { [e]: v } : {}; faltan.delete(k); if (faltan.size) return; listo = true; if (!raw.st[e] || (S.cod && JSON.parse(raw.st[e].j).e.codigo !== S.cod)) return mal(); llego(); marcarEntrada(); };
+  bajas.push(Red.oir('exp/' + Red.yo(), v => { if (v) mal(); }));
+  bajas.push(Red.oir(ruta_('pub'), v => pon('pub', v), mal), Red.oir(ruta_('st', e), v => pon('st', v), mal), Red.oir(ruta_('in', e), v => pon('in', v), mal));
+}
+function dejarEmpresa() { S.modo = null; S.emp = null; S.roles = []; guardarS(); callar(); }
+
+// ---------- Presencia del celular ----------
+const miEq = () => ruta_('in', S.emp, 'eq', Red.yo());
+let caida = null, entrando = false;
+async function marcarEntrada() { // al abrir la clase, al reconectar y al volver
+  if (S.modo !== 'empresa' || !conectado || !listo || document.hidden || entrando) return;
+  const cl = D.clase.abierta ? D.clase.id : null, q = ((raw.in[S.emp] || {}).eq || {})[Red.yo()] || {};
+  const roles = Object.fromEntries(S.roles.map(r => [r, true])); const iguales = JSON.stringify(Object.keys(q.rol || {})) === JSON.stringify(Object.keys(roles));
+  if (q.con === true && !q.fu && !q.cerr && iguales && (q.cl || null) === cl && caida === S.emp) return;
+  entrando = true;
+  try {
+    if (q.fu && cl && q.cl === cl) await Red.poner(ruta_('in', S.emp, 'sal', Red.yo() + '_' + q.fu), { d: q.fu, h: Math.max(q.fu, ahora()), rol: q.rol || roles, cl });
+    if (caida !== S.emp) { await Red.alCaer(miEq() + '/con', false); caida = S.emp; }
+    await Red.poner(miEq(), { rol: roles, cl, t: q.cl === cl && q.t ? q.t : ahora(), con: true, fu: null, cerr: null });
+  } catch (e) { /* se reintenta con el próximo cambio */ } finally { entrando = false; }
+}
+function meFui() { if (S.modo === 'empresa' && listo && D.clase.abierta) Red.poner(miEq() + '/fu', Math.round(ahora())).catch(() => {}); }
+
+// ---------- Tareas automáticas del banco: aplica lo que los celulares pidieron ----------
+const enCurso = new Set();
+function auto() {
+  if (!listo || !conectado || enPausa) return;
+  const una = (k, f) => { if (enCurso.has(k)) return; enCurso.add(k); f().catch(e => toast(e.message, true)).finally(() => { setTimeout(() => enCurso.delete(k), 400); }); };
+  Object.keys(raw.st).forEach(id => {
+    const en = raw.in[id] || {}, o = JSON.parse(raw.st[id].j), a = o.e.activo;
+    const c = a && a.fase === 'ruta' && (en.conf || {})[a.uid];
+    if (c) una('conf' + a.uid, () => op(id, () => { const e = emp(id); if (!e.activo || e.activo.uid !== a.uid) return false; return confirmarRuta(e, c.r, !!c.g); }));
+    Object.keys(en.ace || {}).forEach(k => { if (o.cre[k] && o.cre[k].estado === 'contraoferta') una('ace' + k, () => op(id, () => { const x = D.creditos.find(z => z.id === k); if (!x || !['contraoferta', 'replica'].includes(x.estado)) return false; x.pctFinal = x.contra.pct; otorgar(x); })); });
+    const nuevas = lista(en.sal).filter(([k]) => !o.sal.includes(k));
+    if (nuevas.length) una('sal' + nuevas.map(x => x[0]).join(), () => op(id, () => { nuevas.forEach(([k, x]) => cobrar(id, k, Object.keys(x.rol || {}).map(Number), x.d, x.h)); }));
+    if (Object.values(o.cre).some(x => x.estado === 'vigente' && x.vence <= (raw.pub.sem || 1))) una('ven' + id + raw.pub.sem, () => op(id, () => { cobrarCreditos(id); }));
+  });
+}
+
+/* global rutasVistas, letraVista, noticia, variacion, totalMercado, variacionIndice, guardarS, D, S, CAT, EVS, ROLES, CORTO, NCAT, NNIV, EXIGENCIA, DECALOGO, CAPITAL, VERSION, SIN_GUARDAR, esc, M, MS, pct, mmss, hora, fecha, emp, saldo, presentes, producto, estadoVotos, describir */
+// ================= Vistas de la empresa (celular de cada integrante) =================
+function cabecera(t1, t2, boton) {
+  return `<header class="top"><div class="lp">CC</div><div class="tt"><div class="t1">${esc(t1)}</div><div class="t2">${esc(t2)}</div></div>${boton || ''}</header>`;
+}
+function barraCerrado() { return D.clase.abierta ? '' : '<div class="cerrado">MERCADO CERRADO · el banco abre la clase</div>'; }
+function chipEstado(e) {
+  return e.estado === 'dis' ? '<span class="chip dn">Disuelta</span>' : e.estado === 'int' ? '<span class="chip" style="color:var(--n)">En intervención</span>' : '<span class="chip up">En operación</span>';
+}
+
+function barraSenal() { return conectado ? '' : '<div class="cerrado senal">Sin señal · los cambios se envían al reconectar. No se cobra como salida.</div>'; }
+function vInicio() {
+  return `<div class="inicio"><div class="lp" style="width:58px;height:58px;font-size:22px;margin:10px 0 12px">CC</div>
+  <h1 class="f" style="font-size:28px;font-weight:400">Confines Capital</h1>
+  <div style="font-size:12px;letter-spacing:.14em;color:var(--a)">MERCADO DE PROYECTOS · LA PETA, ANGOL</div>
+  <div class="card" style="margin-top:26px"><button class="btn" data-a="ir" data-v="entrar">Soy una empresa</button><button class="btn sec" data-a="ir" data-v="banco-entrar">Soy el banco</button></div>
+  <p style="font-size:12px;opacity:.65;margin-top:auto;padding-top:26px">Versión ${esc(VERSION)}</p></div>`;
+}
+function vCargando() { return cabecera('Confines Capital', 'Conectando…', '<button data-a="salir">Salir</button>') + barraSenal() + '<main><div class="card mu">Cargando los datos…</div></main>'; }
+function vSinConfigurar() { return '<div class="inicio"><div class="lp" style="width:58px;height:58px;font-size:22px;margin:10px 0 12px">CC</div><h1 class="f" style="font-size:26px;font-weight:400">Falta conectar Firebase</h1><div class="card"><p>Abre el archivo <b>config.js</b> y pega los datos de tu proyecto de Firebase. La guía trae los pasos.</p></div></div>'; }
+
+function vEntrar() {
+  const sel = S.rolesSel || [];
+  return cabecera('Confines Capital', 'Marcar entrada', '<button data-a="ir" data-v="inicio">Volver</button>') + barraSenal() +
+  `<main><div class="card"><label class="c" for="codigo">Código de empresa</label>
+  <input id="codigo" class="i code" maxlength="6" autocomplete="off" autocapitalize="characters" value="${esc(S.codigoTmp || '')}" placeholder="······">
+  <label class="c">Roles en este equipo · marca todos los que lo usan</label>
+  <div class="chips">${ROLES.map((r, i) => `<button data-a="rolsel" data-v="${i}" class="${sel.includes(i) ? 'on' : ''}">${esc(r)}</button>`).join('')}</div>
+  <button class="btn" data-a="entrar" ${sel.length ? '' : 'disabled'}>Marcar entrada${sel.length ? ' · ' + sel.length + (sel.length === 1 ? ' rol' : ' roles') : ''}</button>
+  <p class="mu" style="font-size:12px;margin-top:10px">Con la clase abierta, la pantalla se mantiene encendida. Fuera de la app se descuenta $1 M por minuto, tras 10 segundos de gracia.</p></div></main>`;
+}
+
+const faltanFirmas = e => S.roles.filter(r => !(D.firmas[e.id] || {})[r]);
+function hojaFirma(e, faltan) {
+  return `<h3>Decálogo de buena conducta empresarial</h3><p class="mu" style="font-size:13px">Lo firman ${faltan.map(r => esc(CORTO[r])).join(', ')}. Sin firma no se pueden marcar rutas.</p>
+  ${DECALOGO.map((d, i) => `<div class="row" style="align-items:flex-start"><span><b>${i + 1}.</b> ${esc(d[0])}<br><small class="mu">${esc(d[1])}</small></span><span class="n dn" style="white-space:nowrap">−$${d[2]} M</span></div>`).join('')}
+  <label class="check" style="border:0"><input type="checkbox" id="acepto"> <span>Nos comprometemos a cumplir el decálogo. Sabemos que el banco puede descontar dinero y que las faltas graves siguen el Reglamento Interno.</span></label>
+  <button class="btn" data-a="firmar">Firmar como ${faltan.map(r => esc(CORTO[r])).join(' y ')}</button>`;
+}
+
+function tabsEmpresa(e) {
+  const v = S.vista;
+  const punto = e.activo && D.aviso[e.id] && S.visto !== D.aviso[e.id] ? '<span class="pt"></span>' : '';
+  const nuevas = v !== 'mercado' && D.noticias.some(x => x.ts > (S.vistasNoticias || 0)) ? '<span class="pt" style="background:var(--a)"></span>' : '';
+  return `<nav class="tabs"><a href="#e/portafolio" class="${v === 'portafolio' ? 'on' : ''}">Portafolio</a><a href="#e/arbol" class="${v === 'arbol' ? 'on' : ''}">Árbol</a><a href="#e/alerta" class="${v === 'alerta' ? 'on' : ''}">Alerta${punto}</a><a href="#e/mercado" class="${v === 'mercado' ? 'on' : ''}">Mercado${nuevas}</a><a href="#e/credito" class="${v === 'credito' ? 'on' : ''}">Crédito</a></nav>`;
+}
+
+function vEmpresa() {
+  const e = emp(S.emp);
+  if (!e) { S.modo = null; return vInicio(); }
+  if (e.estado === 'dis') {
+    const dest = Object.entries(e.destinoDe || {}).filter(([r]) => S.roles.includes(Number(r))).map(([r, d]) => `${CORTO[r]} → ${esc((emp(d) || {}).nombre)} · código <b class="n">${esc((e.destinoCod || {})[r])}</b>`);
+    return cabecera(e.nombre, 'Empresa disuelta', '<button data-a="salir">Salir</button>') +
+      `<main><div class="card"><h2 class="f" style="margin:0 0 6px">La empresa se disolvió</h2><p>Perdió una segunda crisis estando en intervención. Sus integrantes pasan a otras empresas, que reciben $30 M por cada uno.</p>
+      ${dest.length ? '<div class="ban in">' + dest.join('<br>') + '</div>' : '<p class="mu" style="margin-top:8px">El banco está asignando tu nueva empresa.</p>'}
+      <button class="btn" data-a="salir">Salir y entrar con el código nuevo</button></div></main>`;
+  }
+  const roles = S.roles.map(r => CORTO[r]).join(' · ');
+  const vistas = { portafolio: vPortafolio, arbol: vArbol, alerta: vAlerta, mercado: vMercado, credito: vCredito };
+  const f = vistas[S.vista] || vPortafolio;
+  const firma = faltanFirmas(e).length && S.vista !== 'alerta' ? '<div class="card ban av">Falta firmar el decálogo: sin firma no pueden marcar rutas.<br><button class="btn peq" data-a="h-firmar">Firmar el decálogo</button></div>' : '';
+  return cabecera(e.nombre, roles + ' · ' + e.proyecto, '<button data-a="salir">Salir</button>') + barraSenal() + barraCerrado() + `<main>${firma}${f(e)}</main>` + tabsEmpresa(e);
+}
+
+// ---------- Portafolio ----------
+const TIPOS = [['contrato', 'Contratos por rúbrica'], ['evento', 'Efectos de eventos'], ['credito', 'Créditos'], ['interes', 'Intereses'], ['salida', 'Salidas de la app'], ['sancion', 'Sanciones'], ['integracion', 'Aportes de integración'], ['ajuste', 'Ajustes del banco']];
+function grafSaldo(ms) {
+  let acc = 0; const serie = ms.map(m => (acc += m.monto));
+  const pts = serie.slice(-24); const n = pts.length;
+  if (n < 2) return '<p class="mu" style="font-size:13px;padding:30px 0;text-align:center">El gráfico aparece con los primeros movimientos.</p>';
+  const min = Math.min(...pts, CAPITAL) - 20, max = Math.max(...pts, CAPITAL) + 20;
+  const X = i => 14 + i * (272 / (n - 1)), Y = v => 128 - (v - min) / (max - min) * 108;
+  const p = pts.map((v, i) => X(i).toFixed(1) + ',' + Y(v).toFixed(1)).join(' ');
+  return `<svg viewBox="0 0 300 150" style="width:100%;height:160px" role="img" aria-label="Evolución del saldo"><line x1="8" x2="296" y1="${Y(CAPITAL)}" y2="${Y(CAPITAL)}" stroke="#B08D57" stroke-dasharray="3 3"/><text x="12" y="${Y(CAPITAL) - 4}" font-size="8" fill="#B08D57">Capital inicial $300 M</text><polygon points="${X(0)},130 ${p} ${X(n - 1)},130" fill="#0E1B2C" opacity=".07"/><polyline points="${p}" fill="none" stroke="#0E1B2C" stroke-width="2"/>${pts.map((v, i) => `<circle cx="${X(i)}" cy="${Y(v)}" r="2.6" fill="#fff" stroke="#0E1B2C" stroke-width="1.4"/>`).join('')}<text x="296" y="${Y(pts[n - 1]) - 6}" font-size="9" text-anchor="end" fill="#0E1B2C" font-family="Menlo,monospace">${M(pts[n - 1])}</text><text x="14" y="146" font-size="8" fill="#5B6573">últimos ${n} movimientos</text></svg>`;
+}
+function grafPyg(ms) {
+  const xs = ms.filter(m => m.tipo !== 'capital').slice(-16);
+  if (!xs.length) return '<p class="mu" style="font-size:13px;padding:30px 0;text-align:center">Aún no hay ganancias ni pérdidas.</p>';
+  const mx = Math.max(10, ...xs.map(m => Math.abs(m.monto))); const w = 272 / xs.length;
+  return `<svg viewBox="0 0 300 150" style="width:100%;height:160px" role="img" aria-label="Ganancias y pérdidas"><line x1="8" x2="296" y1="72" y2="72" stroke="#C9C1B1"/>${xs.map((m, i) => { const h = Math.max(1.5, Math.abs(m.monto) / mx * 56), x = 14 + i * w, c = m.monto < 0 ? '#B3261E' : '#1F7A4D'; return `<rect x="${(x + w * 0.15).toFixed(1)}" y="${m.monto < 0 ? 72 : 72 - h}" width="${(w * 0.7).toFixed(1)}" height="${h}" fill="${c}"><title>${esc(m.motivo)}: ${MS(m.monto)}</title></rect>`; }).join('')}<text x="8" y="12" font-size="8" fill="#5B6573">Millones por movimiento · verde ganancia, rojo pérdida</text></svg>`;
+}
+function vPortafolio(e) {
+  const ms = D.movs.filter(m => m.emp === e.id); const s = saldo(e.id), dif = s - CAPITAL;
+  const porTipo = TIPOS.map(([t, n]) => [n, ms.filter(m => m.tipo === t).reduce((a, m) => a + m.monto, 0), ms.some(m => m.tipo === t)]).filter(x => x[2]);
+  const mx = Math.max(1, ...porTipo.map(x => Math.abs(x[1])));
+  const graf = S.graf === 'pyg' ? grafPyg(ms) : grafSaldo(ms);
+  const sanc = D.sanciones.filter(x => x.emp === e.id);
+  return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><div class="k">Saldo disponible</div>${chipEstado(e)}</div>
+  <div class="f" style="font-size:36px;margin:4px 0 0;font-variant-numeric:tabular-nums" id="saldo">${M(s)}</div>
+  <div class="n ${dif < 0 ? 'dn' : 'up'}" style="font-size:13px">${dif ? `${dif < 0 ? '▼' : '▲'} ${MS(dif)} desde el inicio (${(dif / CAPITAL * 100).toFixed(1).replace('.', ',')} %)` : 'Capital inicial'}</div>
+  ${e.estado === 'int' ? '<div class="ban av">En intervención: un producto con 60 % o más la levanta. Otra crisis perdida con saldo bajo $100 M puede disolver la empresa.</div>' : ''}</div>
+  <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><div class="k">Evolución</div><div class="chips"><button data-a="graf" data-v="saldo" class="${S.graf !== 'pyg' ? 'on' : ''}" style="min-height:32px;padding:4px 8px;font-size:11px">Saldo</button><button data-a="graf" data-v="pyg" class="${S.graf === 'pyg' ? 'on' : ''}" style="min-height:32px;padding:4px 8px;font-size:11px">Ganancias y pérdidas</button></div></div>${graf}</div>
+  <div class="card"><div class="k" style="margin-bottom:4px">Resultado por tipo</div>${porTipo.length ? porTipo.map(([n, v]) => `<div class="row" style="border:0;padding-bottom:0"><span>${n}</span><span class="n ${v < 0 ? 'dn' : 'up'}">${MS(v)}</span></div><div class="bar"><i style="width:${Math.abs(v) / mx * 100}%;background:${v < 0 ? '#B3261E' : '#1F7A4D'}"></i></div>`).join('') + `<div class="row" style="font-weight:700;border-top:1px solid var(--t)"><span>Resultado</span><span class="n ${dif < 0 ? 'dn' : 'up'}">${MS(dif)}</span></div>` : '<p class="mu" style="font-size:13px">Sin movimientos todavía.</p>'}</div>
+  <div class="card"><div class="k" style="margin-bottom:4px">Indicadores</div>${['economico', 'social', 'ecologico'].map(c => `<div class="row" style="border:0;padding-bottom:0"><span>${NCAT[c]}</span><span class="n ${e.ind[c] < 40 ? 'dn' : ''}">${e.ind[c]}</span></div><div class="bar"><i style="width:${e.ind[c]}%"></i><span class="tk" style="left:25%"></span><span class="tk" style="left:40%"></span><span class="tk" style="left:60%"></span></div>`).join('')}<p class="mu" style="font-size:11px">Marcas en 25, 40 y 60: bajo ellas llegan eventos más exigentes.</p></div>
+  ${sanc.length ? `<div class="card"><div class="k" style="margin-bottom:4px">Sanciones</div>${sanc.map(x => `<div class="row" style="align-items:flex-start"><span>${esc(x.norma)}<br><small class="mu">${esc(CORTO[x.rol] || 'Empresa')} · ${fecha(x.ts)}${x.apelacion ? ' · apelación ' + (x.apelacion.estado === 'pendiente' ? 'enviada' : x.apelacion.estado) : ''}</small></span><span class="n dn">${M(-x.monto)}</span></div>${!x.apelacion ? `<button class="btn peq sec" data-a="apelar" data-v="${x.id}">Apelar con descargos</button>` : ''}`).join('')}</div>` : ''}
+  <div class="card"><div class="k" style="margin-bottom:4px">Bitácora de movimientos</div>${ms.slice().reverse().slice(0, 20).map(m => `<div class="row"><span>${esc(m.motivo)}<br><small class="mu">${fecha(m.ts)}</small></span><span class="n ${m.monto < 0 ? 'dn' : 'up'}">${MS(m.monto)}</span></div>`).join('')}</div>`;
+}
+
+// ---------- Árbol de decisiones ----------
+function vArbol(e) {
+  const nodos = D.dec.filter(n => n.emp === e.id);
+  const hijos = p => nodos.filter(n => n.padre === p);
+  let html = `<div class="nd e" style="margin-left:0">Inicio<div class="s">Capital $300 M · Económico 60 · Social 60 · Ecológico 60</div></div>`;
+  const tag = n => n.nivel === '3' ? (n.bien ? '<span class="chip tag up">Superada</span>' : '<span class="chip tag dn">Perdida</span>') : n.nivel === '1' ? '' : (n.bien ? '<span class="chip tag up">Bien</span>' : '<span class="chip tag dn">Mal</span>');
+  function pinta(n, d) {
+    const ev = EVS[n.ev];
+    html += `<div class="nd ${d ? 'c' : ''} ${n.nivel === '1' ? 'e' : ''} ${n.nivel === '3' ? 'cr' : ''}" style="margin-left:${d * 18}px">${tag(n)}${n.nivel === '1' ? '' : esc(NNIV[n.nivel]) + ' · '}${esc(n.titulo)}<div class="s">${esc(NCAT[n.cat])} · ${esc(producto(n.producto).nombre)} · ${pct(n.logro)}${n.efectos ? ' · ' + esc(n.efectos) : ''}${n.contexto ? '<br>' + esc(n.contexto) : ''}</div></div>`;
+    if (n.nivel === '1') {
+      rutasVistas(e, ev).forEach((r, k) => {
+        const sel = r.ruta === n.ruta;
+        html += `<div class="nd c ${sel ? 'r' : 'g'}" style="margin-left:${(d + 1) * 18}px">${sel ? '<span class="tag" style="color:var(--a)">●</span>' : '<span class="tag" style="font-size:10px">no elegida</span>'}${'ABC'[k]} · ${esc(r.nombre)}${sel && n.efectoRuta ? `<div class="s">${esc(n.efectoRuta)}</div>` : ''}</div>`;
+        if (sel) hijos(n.uid).forEach(h => pinta(h, d + 2));
+      });
+    } else hijos(n.uid).forEach(h => pinta(h, d + 1));
+  }
+  nodos.filter(n => !n.padre || !nodos.some(x => x.uid === n.padre)).forEach(n => pinta(n, 0));
+  if (e.activo) html += `<div class="nd vivo">En curso · ${esc(NNIV[e.activo.nivel])} · ${esc(e.activo.titulo)}</div>`;
+  else if (e.pendiente) html += `<div class="nd vivo">Pendiente: ${e.pendiente.crisis ? 'una crisis' : 'la continuación de la rama'}. El banco la lanzará.</div>`;
+  const crisis = nodos.filter(n => n.nivel === '3').length;
+  return `<h2 class="f">Árbol de decisiones</h2><p class="sub">${nodos.length} ${nodos.length === 1 ? 'decisión' : 'decisiones'} · ${crisis} ${crisis === 1 ? 'crisis' : 'crisis'} · <span style="color:var(--a)">●</span> ruta elegida; en gris, las que no eligieron</p><div class="arbol">${html}</div>`;
+}
+
+// ---------- Alerta y ruta ----------
+function vAlerta(e) {
+  const a = e.activo;
+  if (!a) return `<div class="card"><h2 class="f" style="margin:0 0 6px">Sin alertas</h2><p class="mu">Los eventos son extraordinarios: el banco los lanza durante la clase. Cuando llegue uno, aparecerá aquí con su reloj.</p></div>`;
+  S.visto = D.aviso[e.id]; const tt = document.getElementById('toast'); if (tt && /^Nueva alerta/.test(tt.textContent)) tt.style.display = 'none';
+  const ev = EVS[a.ev]; const fin = finDe(a);
+  const pasos = a.nivel === '1' ? ['Leer', 'Actores', 'Ruta', 'Producto'] : ['Leer', 'Actores', 'Producto'];
+  const actual = a.fase === 'producto' ? pasos.length : Math.min(a.paso, pasos.length);
+  let cuerpo = '';
+  if (a.fase === 'ruta') {
+    if (a.paso < 3) {
+      cuerpo = `<div class="card"><p>${a.paso === 1 ? 'Lean la alerta en voz alta y subrayen los datos que importan.' : '¿Quiénes son los actores? Anoten qué quiere cada parte antes de elegir una ruta.'}</p><button class="btn" data-a="paso">${a.paso === 1 ? 'Ya la leímos' : 'Ya identificamos a los actores'}</button></div>`;
+    } else {
+      const v = estadoVotos(e); const firmados = rolesFirmados(e);
+      const yo = S.rolVoto != null ? S.rolVoto : S.roles[0];
+      const ops = rutasVistas(e, ev).map((r, k) => `<button class="op ${a.votos[yo] === r.ruta ? 'sel' : ''}" data-a="votar" data-v="${r.ruta}" ${firmados.includes(yo) && D.clase.abierta ? '' : 'disabled'}><span class="L">${'ABC'[k]}</span><span style="flex:1">${esc(r.nombre)}<small class="n">${esc(efectoTxt(r.efecto))}</small></span></button>`).join('');
+      const roles = (v.base.length ? v.base : S.roles).map(r => `<div class="row"><span>${esc(CORTO[r])}${S.roles.includes(r) ? ' (este equipo)' : ''}</span><b class="f">${a.votos[r] ? letraVista(e, a.ev, a.votos[r]) : '·'}</b></div>`).join('');
+      let ban;
+      if (v.acuerdo) ban = `<div class="ban ok">Ruta ${letraVista(e, a.ev, v.letra)} acordada por ${v.base.length === 1 ? 'el rol presente' : 'los ' + v.base.length + ' roles presentes'}.</div><button class="btn" data-a="confirmar-ruta" data-v="${v.letra}">Confirmar ruta ${letraVista(e, a.ev, v.letra)}</button>`;
+      else if (v.todos) ban = `<div class="ban av">Las elecciones no coinciden: revisen en equipo y cambien su elección. Si no hay acuerdo, decide la Gerencia General.</div>${S.roles.includes(0) ? `<div class="chips" style="margin-top:6px">${rutasVistas(e, ev).map((r, k) => `<button data-a="gerencia" data-v="${r.ruta}">Gerencia decide ${'ABC'[k]}</button>`).join('')}</div>` : ''}`;
+      else ban = `<div class="ban in">Faltan votos: ${v.base.filter(r => !a.votos[r]).map(r => CORTO[r]).join(', ') || 'los roles presentes'}.</div>`;
+      cuerpo = `${S.roles.length > 1 ? `<div class="card"><div class="k">Votar como</div><div class="chips" style="margin-top:6px">${S.roles.map(r => `<button data-a="rolvoto" data-v="${r}" class="${r === yo ? 'on' : ''}">${esc(CORTO[r])}</button>`).join('')}</div></div>` : ''}
+      ${firmados.includes(yo) ? '' : '<div class="card ban er">Este rol no ha firmado el decálogo: no puede marcar rutas.<button class="btn peq" data-a="h-firmar">Firmar el decálogo</button></div>'}
+      ${ops}<div class="card"><div class="k">Elección de cada rol</div>${roles}${ban}</div>`;
+    }
+  } else {
+    const p = producto(a.producto);
+    cuerpo = `${a.rutaElegida ? `<div class="card ban ok" style="margin:10px 12px">Ruta ${letraVista(e, a.ev, a.rutaElegida)} · ${esc(ev.rutas.find(r => r.ruta === a.rutaElegida).nombre)}${a.porGerencia ? ' (decidió la Gerencia)' : ''}<br><small>${esc(a.efectoRuta || '')}</small></div>` : ''}
+    <div class="card"><div class="k">Producto en papel · lo evalúa el banco</div><div class="f" style="font-size:18px;margin:4px 0">${esc(p.nombre)}</div>
+    ${p.antes ? `<p class="mu" style="font-size:13px">Antes: ${esc(p.antes)}</p>` : ''}
+    <ol style="padding-left:20px;margin:6px 0">${p.pasos.map(x => `<li style="padding:3px 0">${esc(x)}</li>`).join('')}</ol>
+    <div class="ban in">Exigencia: ${esc(EXIGENCIA[a.nivel])}. Usen al menos un dato de la carpeta o de la bitácora.</div>
+    ${p.despues ? `<p class="mu" style="font-size:13px;margin-top:6px">Después: ${esc(p.despues)}</p>` : ''}</div>`;
+  }
+  return `<div class="al v-${a.nivel}"><span>Alerta · ${esc(NCAT[a.cat])} · ${esc(NNIV[a.nivel])}</span><span class="reloj" data-fin="${fin}">${mmss((fin - ahora()) / 1000)}</span></div>
+  <div class="card"><div class="f" style="font-size:21px;line-height:1.2">${esc(a.titulo)}</div>
+  ${a.mensaje !== a.titulo ? `<p style="margin-top:6px">${esc(a.mensaje)}</p>` : ''}
+  ${a.contexto ? `<p class="mu" style="font-size:13px;margin-top:6px">${esc(a.contexto)}</p>` : ''}
+  ${a.costo ? `<p class="dn" style="font-size:13px;margin-top:6px">Costo: ${esc(a.costo)}</p>` : ''}
+  <p style="font-size:12px;font-style:italic;margin-top:8px" class="mu">${esc(CAT.aviso_de_tiempo_en_cada_alerta.replace('{m}', a.minutos))}</p></div>
+  <div class="st">${pasos.map((x, i) => `<span class="${i + 1 < actual ? 'ok' : i + 1 === actual ? 'now' : ''}">${i + 1} ${x}</span>`).join('')}</div>${cuerpo}`;
+}
+function efectoTxt(ef) {
+  const p = [];
+  if (ef.dinero_millones) p.push(MS(ef.dinero_millones));
+  Object.entries(ef.indicadores || {}).forEach(([k, v]) => p.push(NCAT[k] + ' ' + (v > 0 ? '+' : '−') + Math.abs(v)));
+  if (ef.nota) p.push(ef.nota);
+  return p.join(' · ') || 'sin costo';
+}
+function rolesFirmados(e) { const f = D.firmas[e.id] || {}; return Object.keys(f).map(Number); }
+
+// ---------- Crédito ----------
+function vCredito(e) {
+  const mios = D.creditos.filter(c => c.emp === e.id).slice().reverse();
+  const abierto = mios.find(c => ['pendiente', 'contraoferta', 'replica'].includes(c.estado));
+  const lista = mios.map(c => {
+    let acc = '';
+    if (c.estado === 'contraoferta') acc = `<div class="ban av">El banco ofrece ${c.contra.pct} %: «${esc(c.contra.objecion)}»</div><button class="btn peq" data-a="credito-aceptar" data-v="${c.id}">Aceptar ${c.contra.pct} %</button>${c.replica ? '' : `<button class="btn peq sec" data-a="credito-replica" data-v="${c.id}">Hacer una réplica</button>`}`;
+    const est = { pendiente: 'Esperando al banco', contraoferta: 'Contraoferta del banco', replica: 'Réplica enviada', vigente: 'Vigente · vence la semana ' + c.vence, rechazado: 'Rechazado', cancelado: 'Cancelado', pagado: 'Pagado', impago: 'Impago' }[c.estado];
+    return `<div class="card"><div style="display:flex;justify-content:space-between"><b class="f" style="font-size:18px">${M(c.monto)}</b><span class="chip ${c.estado === 'rechazado' || c.estado === 'impago' ? 'dn' : c.estado === 'vigente' || c.estado === 'pagado' ? 'up' : ''}">${est}</span></div>
+    <p class="mu" style="font-size:13px">Para: ${esc(c.uso)} · propuesto ${c.pct} % del dinero total${c.pctFinal != null ? ' · acordado ' + c.pctFinal + ' %' : ''}</p>${acc}</div>`;
+  }).join('');
+  const form = abierto ? '<div class="card ban in">Tienen una solicitud en negociación. Esperen la respuesta del banco.</div>' :
+  `<div class="card"><div class="k">Pedir crédito al banco</div>
+  <label class="c" for="cr-monto">Monto (millones)</label><input id="cr-monto" class="i n" type="number" min="10" step="10" value="100">
+  <label class="c" for="cr-uso">¿Para qué?</label><input id="cr-uso" class="i" maxlength="120" placeholder="Ej.: reforzar el suelo de la franja baja">
+  <label class="c" for="cr-pct">Interés que proponen (% de su dinero total, cobrado a la semana)</label><input id="cr-pct" class="i n" type="number" min="1" max="50" value="5">
+  <label class="c" for="cr-tesis">Tesis</label><input id="cr-tesis" class="i" maxlength="200" placeholder="Merecemos este crédito porque…">
+  <label class="c" for="cr-r1">Razón 1</label><input id="cr-r1" class="i" maxlength="200">
+  <label class="c" for="cr-r2">Razón 2</label><input id="cr-r2" class="i" maxlength="200">
+  <button class="btn" data-a="credito-pedir">Enviar solicitud</button></div>`;
+  return `<h2 class="f">Crédito negociado</h2><p class="sub">El banco acepta, rechaza o hace una contraoferta en un mini debate.</p>${form}${lista}`;
+}
+
+// ---------- Noticiero del mercado ----------
+const COLOR_NOTICIA = { crisis: 'var(--r)', malo: 'var(--r)', bueno: 'var(--g)', oportunidad: 'var(--g)', evento: 'var(--a)', banco: 'var(--t)' };
+function flecha(v) { const p = Math.abs(v * 100).toFixed(1).replace('.', ','); return v > 0.0005 ? `<span class="up n">▲ +${p} %</span>` : v < -0.0005 ? `<span class="dn n">▼ −${p} %</span>` : '<span class="mu n">= 0,0 %</span>'; }
+function lineaNoticia(n, mia) {
+  return `<div class="row" style="align-items:flex-start;gap:10px${mia ? ';background:#F4F0E7;margin:0 -8px;padding:7px 8px;border-radius:3px' : ''}"><span style="width:8px;height:8px;border-radius:50%;background:${COLOR_NOTICIA[n.tipo] || 'var(--m)'};flex:none;margin-top:7px"></span><span style="flex:1">${esc(n.texto)}<br><small class="mu">${n.tipo === 'banco' ? 'Comunicado del banco · ' : ''}semana ${n.semana} · ${hora(n.ts)}</small></span></div>`;
+}
+function vMercado(e) {
+  S.vistasNoticias = ahora(); guardarS();
+  const vi = variacionIndice();
+  const hist = D.indice.map(x => x.valor).concat([valorIndice()]);
+  const mn = Math.min(...hist), mx = Math.max(...hist), n = hist.length;
+  const spark = n > 1 ? `<svg viewBox="0 0 120 32" style="width:120px;height:32px" aria-hidden="true"><polyline fill="none" stroke="#0E1B2C" stroke-width="1.6" points="${hist.map((v, i) => (4 + i * 112 / (n - 1)).toFixed(1) + ',' + (28 - (mx > mn ? (v - mn) / (mx - mn) * 24 : 12)).toFixed(1)).join(' ')}"/></svg>` : '';
+  const filas = D.empresas.map(x => `<div class="row"><span>${esc(x.nombre)}${x.id === e.id ? ' <small class="mu">(tu empresa)</small>' : ''}<br><small class="mu">${esc(x.proyecto)}</small></span><span style="text-align:right">${x.estado === 'dis' ? '<span class="chip dn">Disuelta</span>' : flecha(variacion(x.id))}${x.estado === 'int' ? '<br><span class="chip" style="color:var(--n);margin-top:3px">En intervención</span>' : ''}</span></div>`).join('');
+  const ns = D.noticias.slice().reverse().slice(0, 40);
+  return `<h2 class="f">Noticiero del mercado</h2><p class="sub">Lo que pasa en las demás empresas, sin montos ni decisiones internas.</p>
+  <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><div class="k">Índice Confines · semana ${D.semana}</div><div style="font-size:22px;margin-top:2px">${flecha(vi)}</div></div>${spark}</div>
+  <div class="card"><div class="k" style="margin-bottom:2px">Variación de la semana</div><p class="mu" style="font-size:11px;margin-bottom:4px">Orden fijo: no es un ranking.</p>${filas}</div>
+  <div class="card"><div class="k" style="margin-bottom:4px">Titulares</div>${ns.length ? ns.map(x => lineaNoticia(x, x.emp === e.id)).join('') : '<p class="mu" style="font-size:13px">Todavía no hay noticias. Aparecen cuando el banco lanza eventos y cuando se resuelven.</p>'}</div>`;
+}
+
+/* global D, S, CAT, EVS, ROLES, CORTO, NCAT, NNIV, CATS, DECALOGO, RUBRICAS, MAX_INTEGRANTES, APORTE_INTEGRACION, UMBRAL_DISOLUCION, esc, M, MS, pct, mmss, hora, fecha, emp, saldo, presentes, producto, propuestaDe, describir, listaCotejo, puedeDisolver, integrantes, cabecera, chipEstado */
+// ================= Vistas del banco (docente) =================
+function vBancoEntrar() {
+  return cabecera('Confines Capital', 'Banco · acceso del docente', '<button data-a="ir" data-v="inicio">Volver</button>') +
+  `<main><div class="card"><label class="c" for="clave">Clave del banco</label><input id="clave" class="i" type="password" autocomplete="current-password">
+  <div id="clave-err"></div><button class="btn" data-a="banco-entrar">Entrar al banco</button>
+  <p class="mu" style="font-size:12px;margin-top:10px">Es la clave que creaste en Firebase para la cuenta del banco.</p></div></main>`;
+}
+function tabsBanco() {
+  const v = S.vista; const nCred = D.creditos.filter(c => ['pendiente', 'replica'].includes(c.estado)).length;
+  const nApel = D.sanciones.filter(x => x.apelacion && x.apelacion.estado === 'pendiente').length;
+  const it = [['mesa', 'Mesa'], ['contratos', 'Contratos'], ['creditos', 'Créditos' + (nCred ? ' (' + nCred + ')' : '')], ['sanciones', 'Sanciones' + (nApel ? ' (' + nApel + ')' : '')], ['mas', 'Más']];
+  return `<nav class="tabs">${it.map(([k, n]) => `<a href="#b/${k}" class="${v === k ? 'on' : ''}">${n}</a>`).join('')}</nav>`;
+}
+function vBanco() {
+  if (S.vista === 'sala') return vSala();
+  const vistas = { mesa: vMesa, contratos: vContratos, creditos: vCreditosBanco, sanciones: vSanciones, mas: vMas, config: vConfig };
+  const f = vistas[S.vista] || vMesa;
+  const est = D.clase.abierta ? 'Clase abierta desde ' + hora(D.clase.desde) : 'Mercado cerrado';
+  return cabecera('Banco · ' + nombreCurso(S.curso), 'Semana ' + D.semana + ' · ' + est,
+    `<button data-a="clase">${D.clase.abierta ? 'Cerrar clase' : 'Abrir clase'}</button>`) + barraSenal() + `<main><div class="chips cursos">${CURSOS.map(([c, n]) => `<button data-a="curso" data-v="${c}" class="${c === S.curso ? 'on' : ''}">${n}</button>`).join('')}</div>${listo ? f() : '<div class="card mu">Cargando el curso…</div>'}</main>` + tabsBanco();
+}
+
+// ---------- Mesa ----------
+function vMesa() {
+  if (!D.empresas.length) return `<div class="card"><h2 class="f" style="margin:0 0 6px">${esc(nombreCurso(S.curso))} aún no tiene empresas</h2><p>Crea las empresas del curso y la app les dará un código para entrar.</p><button class="btn" data-a="ir" data-v="b/config">Configurar el curso</button></div>`;
+  const u = raw.bk && raw.bk.u;
+  const libres = D.empresas.filter(e => e.estado !== 'dis' && !e.activo);
+  const tarjetas = D.empresas.map(e => {
+    const s = saldo(e.id); const pres = presentes(e.id); const cerr = Object.keys((D.cerradas[D.clase.id] || {})[e.id] || {}).map(Number).filter(r => !pres.includes(r));
+    const fuera = Object.values(D.fuera).filter(f => f.emp === e.id), mudos = Object.values(D.sinSenal).filter(f => f.emp === e.id);
+    const ind = CATS.map(c => `<span class="n ${e.ind[c] < 25 ? 'dn' : e.ind[c] < 40 ? 'dn' : ''}" title="${NCAT[c]}">${{ economico: 'Econ', social: 'Soc', ecologico: 'Ecol' }[c]} <b>${e.ind[c]}</b></span>`).join('');
+    let ev = '';
+    if (e.estado === 'dis') {
+      const pend = ROLES.map((_, r) => r).filter(r => !(e.destinoDe || {})[r]);
+      ev = `<div class="ban er">Empresa disuelta.${pend.length ? ' Faltan ' + pend.length + ' integrantes por reubicar.' : ' Integrantes reubicados.'}</div>${pend.length ? `<button class="btn peq" data-a="h-integrar" data-v="${e.id}">Reubicar integrantes</button>` : ''}`;
+    } else if (e.activo) {
+      const a = e.activo; const fin = finDe(a);
+      const v = a.fase === 'ruta' ? (a.paso < 3 ? 'Leyendo la alerta' : 'Votando la ruta') : 'Trabajando el producto' + (a.rutaElegida ? ' · ruta ' + letraVista(e, a.ev, a.rutaElegida) : '');
+      ev = `<div class="ban ${a.nivel === '3' ? 'er' : 'in'}"><div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(NNIV[a.nivel])} · ${esc(NCAT[a.cat])}</b><span class="reloj" data-fin="${fin}">${mmss((fin - ahora()) / 1000)}</span></div>${esc(a.titulo)}<br><small>${v}</small></div>
+      <button class="btn peq" data-a="h-evaluar" data-v="${e.id}" ${a.fase === 'ruta' ? 'disabled title="Primero la empresa confirma su ruta"' : ''}>Evaluar producto</button>${a.fase === 'ruta' ? `<button class="btn peq sec" data-a="h-forzar" data-v="${e.id}">Elegir ruta por ellos</button>` : ''}`;
+    } else {
+      const p = propuestaDe(e);
+      ev = `<div class="ban in"><span class="lv">Próximo evento propuesto${p && p.hijo ? ' · continúa la rama' : ''}</span><br><b>${esc(p ? NNIV[p.nivel] + ' · ' + NCAT[EVS[p.ev].categoria] : '—')}</b> · ${esc(describir(p))}</div>
+      <button class="btn peq" data-a="lanzar" data-v="${e.id}" ${D.clase.abierta ? '' : 'disabled title="Abre la clase para lanzar"'}>Lanzar</button><button class="btn peq sec" data-a="h-cambiar" data-v="${e.id}">Cambiar</button>`;
+    }
+    return `<div class="card"><div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><div><div class="f" style="font-size:17px">${esc(e.nombre)}</div><div class="lv">${esc(e.proyecto)} · código <span class="n">${e.codigo}</span></div></div>${chipEstado(e)}</div>
+    <div style="display:flex;justify-content:space-between;align-items:baseline;margin:8px 0 2px"><span class="f n" style="font-size:24px">${M(s)}</span><span class="mini">${ind}</span></div>
+    <div style="font-size:12px" class="mu">En la app: ${pres.length}/6 roles${e.integrados.length ? ' · ' + integrantes(e) + ' integrantes' : ''}${cerr.length ? ' · cerraron sesión: ' + cerr.map(r => CORTO[r]).join(', ') : ''}${mudos.length ? ' · sin señal: ' + mudos.map(f => f.roles.map(r => CORTO[r]).join('+')).join(', ') : ''}${fuera.length ? ` · <span class="fuera">${fuera.map(f => f.roles.map(r => CORTO[r]).join('+') + ' fuera desde ' + hora(f.desde)).join('; ')}</span>` : ''}</div>${ev}</div>`;
+  }).join('');
+  return `<div class="card" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between"><div><div class="k">Mercado</div><div class="f n" style="font-size:20px">${M(D.empresas.reduce((a, e) => a + saldo(e.id), 0))}</div></div>
+  <div><button class="btn peq" data-a="lanzar-todos" ${D.clase.abierta && libres.length ? '' : 'disabled'}>${libres.length ? 'Lanzar los ' + libres.length + ' propuestos' : 'Todas tienen evento'}</button><button class="btn peq sec" data-a="ir" data-v="b/sala">Vista Sala</button></div>${u ? `<div style="flex-basis:100%;font-size:13px;border-top:1px solid var(--l);padding-top:8px;display:flex;justify-content:space-between;gap:8px;align-items:center"><span class="mu">Último: ${esc(u.txt)} · ${hora(u.ts)}</span><button class="btn peq sec" style="margin:0" data-a="deshacer">Deshacer</button></div>` : ''}</div>
+  ${D.clase.abierta ? '' : '<div class="card ban av">El mercado está cerrado: abre la clase para lanzar eventos y para que las empresas marquen su entrada.</div>'}
+  <div class="emp-grid">${tarjetas}</div>`;
+}
+
+// ---------- Hojas del banco ----------
+function hEvaluar(e) {
+  const a = e.activo; const items = listaCotejo(a); const ev = EVS[a.ev];
+  const dis = a.nivel === '3' && puedeDisolver(e);
+  return `<h3>Evaluar · ${esc(producto(a.producto).nombre)}</h3><p class="mu" style="font-size:13px">${esc(e.nombre)} · ${esc(NNIV[a.nivel])} · ${esc(a.titulo)}</p>
+  <div id="lista">${items.map((x, i) => `<label class="check"><input type="checkbox" data-a="recalc" value="${i}"> <span>${esc(x)}</span></label>`).join('')}</div>
+  <div class="total"><span>Logro <span class="n" id="ev-pct">0 %</span> · depósito <span class="n" id="ev-monto">$0 M</span></span><b id="ev-res">—</b></div>
+  <p class="mu" style="font-size:12px" id="ev-efecto"></p>
+  ${dis ? `<label class="check" id="dis-box" style="display:none"><input type="checkbox" id="disolver"> <span><b class="dn">Disolver la empresa.</b> Está en intervención y su dinero sin créditos (${M(patrimonio(e.id))}) es menor a $${UMBRAL_DISOLUCION} M. Si no marcas, recibe otra pérdida de intervención.</span></label>` : ''}
+  <button class="btn" data-a="evaluar" data-v="${e.id}">Registrar y cerrar el evento</button>`;
+}
+function hForzar(e) {
+  const ev = EVS[e.activo.ev];
+  return `<h3>Elegir la ruta por la empresa</h3><p class="mu" style="font-size:13px">Úsalo si la empresa no logra acordar y no está la Gerencia.</p>${rutasVistas(e, ev).map((r, i) => `<button class="op" data-a="forzar" data-v="${e.id}:${r.ruta}"><span class="L">${'ABC'[i]}</span><span style="flex:1">${esc(r.nombre)}</span></button>`).join('')}`;
+}
+function hCambiar(e) {
+  const p = propuestaDe(e);
+  return `<h3>Cambiar el evento propuesto</h3><p class="mu" style="font-size:13px">${esc(e.nombre)} · Eco ${e.ind.economico} · Soc ${e.ind.social} · Ecol ${e.ind.ecologico}</p>
+  <label class="c" for="cb-ev">Evento</label><select id="cb-ev" class="i">${CAT.eventos.map(x => `<option value="${x.id}" ${p && x.id === p.ev ? 'selected' : ''}>${esc(NCAT[x.categoria])} · ${esc(x.titulo)}${e.vividas.includes(x.id) ? ' (ya lo vivió)' : ''}</option>`).join('')}</select>
+  <label class="c" for="cb-niv">Nivel</label><select id="cb-niv" class="i">${['1', '2', 'oportunidad', '3'].map(n => `<option value="${n}" ${p && p.nivel === n ? 'selected' : ''}>${NNIV[n]}</option>`).join('')}</select>
+  <p class="mu" style="font-size:12px;margin-top:8px">Nivel 2, oportunidad y crisis entran como eventos sueltos, con el contexto de la rama.</p>
+  <button class="btn" data-a="cambiar" data-v="${e.id}">Usar este evento</button>${e.propuesta ? `<button class="btn sec" data-a="cambiar-auto" data-v="${e.id}">Volver a la propuesta automática</button>` : ''}`;
+}
+function hIntegrar(e) {
+  const otras = D.empresas.filter(x => x.estado !== 'dis');
+  return `<h3>Reubicar integrantes de ${esc(e.nombre)}</h3><p class="mu" style="font-size:13px">Cada empresa que recibe gana $${APORTE_INTEGRACION} M por integrante. Máximo ${MAX_INTEGRANTES} por empresa.</p>
+  ${ROLES.map((r, i) => (e.destinoDe || {})[i] ? `<div class="row"><span>${esc(r)}</span><span>${esc(emp(e.destinoDe[i]).nombre)}</span></div>` :
+    `<label class="c" for="int-${i}">${esc(r)}</label><select id="int-${i}" class="i"><option value="">— sin asignar —</option>${otras.map(o => `<option value="${o.id}" ${integrantes(o) >= MAX_INTEGRANTES ? 'disabled' : ''}>${esc(o.nombre)} (${integrantes(o)})</option>`).join('')}</select>`).join('')}
+  <button class="btn" data-a="integrar" data-v="${e.id}">Reubicar y depositar aportes</button>`;
+}
+
+// ---------- Contratos por rúbrica ----------
+function vContratos() {
+  const k = S.rub || 'ficha'; const R = RUBRICAS[k]; const niv = S.niv || {};
+  const tot = R.crit.reduce((a, _, i) => a + (niv[i] || 0), 0); const max = R.crit.length * 4; const completos = R.crit.every((_, i) => niv[i]);
+  const ctEmp = (emp(S.ctEmp) && emp(S.ctEmp).estado !== 'dis' ? S.ctEmp : (D.empresas.find(e => e.estado !== 'dis') || {}).id); S.ctEmp = ctEmp;
+  const previo = depositoVigente(ctEmp, k);
+  const l = tot / max;
+  return `<h2 class="f">Depositar por contrato</h2><p class="sub">Marca un nivel por criterio. La app calcula el % y el monto. El dinero no es la nota.</p>
+  <div class="card"><label class="c" for="ct-emp">Empresa</label><select id="ct-emp" class="i" data-a="ct-emp">${D.empresas.filter(e => e.estado !== 'dis').map(e => `<option value="${e.id}" ${S.ctEmp === e.id ? 'selected' : ''}>${esc(e.nombre)}</option>`).join('')}</select>
+  <label class="c">Producto</label><div class="chips">${Object.entries(RUBRICAS).map(([id, r]) => `<button data-a="rub" data-v="${id}" class="${id === k ? 'on' : ''}">${esc(r.nombre)} · $${r.monto} M</button>`).join('')}</div></div>
+  <div class="card"><div class="k" style="margin-bottom:6px">Rúbrica · 4 Destacado · 3 Logrado · 2 En desarrollo · 1 Inicial</div>
+  ${R.crit.map((c, i) => `<div style="padding:6px 0;border-bottom:1px solid #F0EBE1"><div style="font-size:14px;margin-bottom:4px">${esc(c)}</div><div class="niveles">${[1, 2, 3, 4].map(n => `<button data-a="nivel" data-v="${i}:${n}" class="${niv[i] === n ? 'on' : ''}">${n}</button>`).join('')}</div>${niv[i] ? `<p class="mu" style="font-size:13px;margin-top:5px">${esc(DESCRIPTORES[k][i][4 - niv[i]])}</p>` : ''}</div>`).join('')}
+  <div class="total"><span>${tot} de ${max} puntos · <span class="n">${pct(l)}</span></span><b class="${l >= 0.6 ? 'up' : 'dn'}">${MS(Math.round(R.monto * l))}</b></div>
+  ${previo ? `<div class="ban av">${esc(emp(ctEmp).nombre)} ya recibió ${M(previo.monto)} por este producto. Un nuevo depósito lo reemplaza, no se suma.</div>` : ''}
+  <button class="btn" data-a="depositar" ${completos ? '' : 'disabled'}>${previo ? 'Reemplazar por' : 'Depositar'} ${M(Math.round(R.monto * l))}</button></div>
+  <div class="card"><div class="k" style="margin-bottom:4px">Últimos depósitos por contrato</div>${D.movs.filter(m => m.tipo === 'contrato' && m.monto > 0 && !m.anulado).slice(-8).reverse().map(m => `<div class="row"><span>${esc(emp(m.emp).nombre)}<br><small class="mu">${esc(m.motivo)}</small></span><span class="n up">${MS(m.monto)}</span></div>`).join('') || '<p class="mu" style="font-size:13px">Todavía no hay depósitos.</p>'}</div>`;
+}
+
+// ---------- Créditos ----------
+function vCreditosBanco() {
+  const cs = D.creditos.slice().reverse();
+  return `<h2 class="f">Créditos negociados</h2><p class="sub">Semana ${D.semana}. El cobro es a la semana: devuelven el monto más el % acordado de su dinero total.</p>
+  ${cs.length ? cs.map(c => {
+    const e = emp(c.emp);
+    let acc = '';
+    if (c.estado === 'pendiente' || c.estado === 'replica') {
+      acc = `${c.replica ? `<div class="ban in">Réplica: «${esc(c.replica)}»</div>` : ''}<button class="btn peq" data-a="cb-aceptar" data-v="${c.id}">Aceptar ${c.estado === 'replica' ? c.contra.pct : c.pct} %</button>${c.estado === 'pendiente' ? `<button class="btn peq sec" data-a="cb-contra" data-v="${c.id}">Contraoferta</button>` : ''}<button class="btn peq sec" data-a="cb-rechazar" data-v="${c.id}">Rechazar</button>`;
+    }
+    return `<div class="card"><div style="display:flex;justify-content:space-between;gap:8px"><div><div class="f" style="font-size:17px">${esc(e.nombre)}</div><div class="lv">${fecha(c.ts)} · ${esc(c.estado)}</div></div><b class="n" style="font-size:18px">${M(c.monto)}</b></div>
+    <p style="font-size:13px;margin-top:6px">Para: ${esc(c.uso)}<br>Propone <b>${c.pct} %</b> de su dinero total${c.contra ? ' · contraoferta ' + c.contra.pct + ' %' : ''}${c.pctFinal != null ? ' · acordado ' + c.pctFinal + ' %' : ''}</p>
+    <div class="ban in" style="font-size:13px"><b>Tesis:</b> ${esc(c.tesis)}<br><b>Razón 1:</b> ${esc(c.r1)}<br><b>Razón 2:</b> ${esc(c.r2)}</div>${acc}</div>`;
+  }).join('') : '<div class="card mu">No hay solicitudes de crédito.</div>'}`;
+}
+
+// ---------- Sanciones ----------
+function vSanciones() {
+  const ap = D.sanciones.filter(x => x.apelacion && x.apelacion.estado === 'pendiente');
+  return `<h2 class="f">Sancionar</h2><p class="sub">La app propone el monto de 1.ª vez o de reiteración. Cada sanción llega como aviso a la empresa.</p>
+  ${ap.map(x => `<div class="card"><div class="k">Apelación de ${esc(emp(x.emp).nombre)}</div><p style="font-size:14px;margin:4px 0">${esc(x.norma)} · ${M(-x.monto)}</p><div class="ban in">«${esc(x.apelacion.texto)}»</div><button class="btn peq" data-a="apel-acoger" data-v="${x.id}">Acoger y devolver ${M(x.monto)}</button><button class="btn peq sec" data-a="apel-rechazar" data-v="${x.id}">Rechazar</button></div>`).join('')}
+  <div class="card"><label class="c" for="sa-emp">Empresa</label><select id="sa-emp" class="i" data-a="sa-cambio">${D.empresas.filter(e => e.estado !== 'dis').map(e => `<option value="${e.id}">${esc(e.nombre)}</option>`).join('')}</select>
+  <label class="c" for="sa-norma">Norma del decálogo</label><select id="sa-norma" class="i" data-a="sa-cambio">${DECALOGO.map((d, i) => `<option value="${i}">${i + 1}. ${esc(d[1])} (−$${d[2]} M / −$${d[3]} M)</option>`).join('')}<option value="otro">Otro motivo (monto libre)</option></select>
+  <label class="c" for="sa-rol">Rol</label><select id="sa-rol" class="i"><option value="">Toda la empresa</option>${ROLES.map((r, i) => `<option value="${i}">${esc(r)}</option>`).join('')}</select>
+  <label class="c" for="sa-monto">Monto (millones)</label><input id="sa-monto" class="i n" type="number" min="1" value="${DECALOGO[0][2]}">
+  <p class="mu" style="font-size:12px" id="sa-vez">Primera vez</p>
+  <label class="c" for="sa-com">Comentario</label><input id="sa-com" class="i" maxlength="160">
+  <button class="btn rojo" data-a="sancionar">Aplicar sanción</button></div>
+  <div class="card"><div class="k" style="margin-bottom:4px">Historial</div>${D.sanciones.slice().reverse().map(x => `<div class="row"><span>${esc(emp(x.emp).nombre)} · ${esc(x.norma)}<br><small class="mu">${fecha(x.ts)}${x.comentario ? ' · ' + esc(x.comentario) : ''}</small></span><span class="n dn">${M(-x.monto)}</span></div>`).join('') || '<p class="mu" style="font-size:13px">Sin sanciones.</p>'}</div>`;
+}
+
+// ---------- Más ----------
+function vMas() {
+  return `<h2 class="f">Herramientas</h2>
+  <div class="card"><div class="k">Ajuste manual con motivo</div><p class="mu" style="font-size:12px">Para notas del catálogo sin cifra («2 clases de atraso», «puede fallar», costos por clase).</p>
+  <label class="c" for="aj-emp">Empresa</label><select id="aj-emp" class="i">${D.empresas.map(e => `<option value="${e.id}">${esc(e.nombre)}</option>`).join('')}</select>
+  <label class="c" for="aj-monto">Dinero (millones, negativo para cobrar)</label><input id="aj-monto" class="i n" type="number" value="-10">
+  <label class="c" for="aj-cat">Indicador (opcional)</label><select id="aj-cat" class="i"><option value="">Ninguno</option>${CATS.map(c => `<option value="${c}">${NCAT[c]}</option>`).join('')}</select>
+  <label class="c" for="aj-pts">Puntos del indicador</label><input id="aj-pts" class="i n" type="number" value="0">
+  <label class="c" for="aj-mot">Motivo</label><input id="aj-mot" class="i" maxlength="140" placeholder="Ej.: huelga sin resolver, 1 clase">
+  <button class="btn" data-a="ajustar">Aplicar ajuste</button></div>
+  <div class="card"><div class="k">Noticiero del mercado</div><p class="mu" style="font-size:12px">Publica un comunicado del banco. Las empresas lo ven en su pestaña Mercado.</p>
+  <label class="c" for="no-txt">Titular</label><input id="no-txt" class="i" maxlength="140" placeholder="Ej.: El Concejo fija la audiencia pública para el jueves 15">
+  <button class="btn" data-a="noticia-publicar">Publicar comunicado</button>
+  <div class="k" style="margin:14px 0 4px">Últimos titulares</div>${D.noticias.slice().reverse().slice(0, 8).map(n => `<div class="row" style="align-items:flex-start"><span style="font-size:13px">${esc(n.texto)}<br><small class="mu">${n.tipo === 'banco' ? 'Comunicado · ' : ''}semana ${n.semana} · ${hora(n.ts)}</small></span><button class="btn peq sec" style="margin:0" data-a="noticia-retirar" data-v="${n.id}">Retirar</button></div>`).join('') || '<p class="mu" style="font-size:13px">Sin titulares.</p>'}</div>
+  <div class="card"><div class="k">Semana del juego</div><p style="font-size:13px;margin:4px 0">Semana actual: <b>${D.semana}</b>. Al pasar la semana se cobran los créditos vencidos y se cierra la variación semanal del noticiero.</p><button class="btn sec" data-a="h-semana">Pasar a la semana ${D.semana + 1}</button></div>
+  <div class="card"><div class="k">Curso y respaldo</div><button class="btn sec" data-a="ir" data-v="b/config">Configurar empresas y códigos</button><button class="btn sec" data-a="respaldar">Descargar respaldo de ${esc(nombreCurso(S.curso))}</button><button class="btn sec" data-a="h-restaurar">Restaurar un respaldo</button><button class="btn sec" data-a="salir">Cerrar sesión del banco</button></div>`;
+}
+
+// ---------- Configuración del curso ----------
+function vConfig() {
+  const cl = D.clase.id;
+  return `<h2 class="f">Configurar ${esc(nombreCurso(S.curso))}</h2><p class="sub">Cada empresa entra con su código. El primer evento es distinto para cada una.</p>
+  ${D.empresas.map(e => { const eq = D.equipos[e.id] || []; return `<div class="card"><div style="display:flex;justify-content:space-between;gap:8px"><div><div class="f" style="font-size:18px">${esc(e.nombre)}</div><div class="mu" style="font-size:13px">${esc(e.proyecto)} · ${integrantes(e)} integrantes</div></div><b class="n" style="font-size:20px;letter-spacing:.08em">${e.codigo}</b></div>
+    ${eq.length ? `<div class="k" style="margin-top:10px">Equipos que han entrado</div>${eq.map(q => `<div class="row"><span>${q.roles.map(r => esc(CORTO[r])).join(', ')}<br><small class="mu">${!q.con ? 'desconectado' : q.enClase && !q.cerr ? 'en clase' : 'conectado'} · ${fecha(q.t)}</small></span><button class="btn peq sec" style="margin:0" data-a="h-expulsar" data-v="${e.id}:${q.uid}">Expulsar</button></div>`).join('')}` : ''}
+    <button class="btn peq sec" data-a="h-empresa" data-v="${e.id}">Editar</button><button class="btn peq sec" data-a="h-codigo" data-v="${e.id}">Cambiar código</button></div>`; }).join('')}
+  <div class="card"><button class="btn" data-a="h-empresa" data-v="">Agregar una empresa</button>${D.empresas.length ? '' : '<button class="btn sec" data-a="crear-seis">Crear las 6 empresas de la planificación</button>'}</div>
+  ${D.empresas.length ? '<div class="card"><div class="k">Zona de cuidado</div><p style="font-size:13px;margin-top:4px">Al reiniciar, las empresas y sus códigos se mantienen, pero vuelven a $300 M sin historia. Sirve después de la clase de práctica.</p><button class="btn sec" data-a="h-reiniciar">Reiniciar la partida del curso</button></div>' : ''}`;
+}
+function hEmpresa(e) {
+  const libre = e && D.movs.filter(m => m.emp === e.id).length === 1 && !e.vividas.length;
+  return `<h3>${e ? 'Editar empresa' : 'Nueva empresa'}</h3><label class="c" for="em-nom">Nombre</label><input id="em-nom" class="i" maxlength="40" value="${esc(e ? e.nombre : '')}">
+  <label class="c" for="em-pro">Proyecto</label><select id="em-pro" class="i">${PROYECTOS.map(p => `<option ${e && e.proyecto === p ? 'selected' : ''}>${esc(p)}</option>`).join('')}</select>
+  <label class="c" for="em-n">Integrantes</label><select id="em-n" class="i">${[4, 5, 6, 7].map(n => `<option ${(e ? e.n : 6) === n ? 'selected' : ''}>${n}</option>`).join('')}</select>
+  <p class="mu" style="font-size:13px;margin-top:8px">Con 4 o 5 integrantes, una persona marca dos roles al entrar: Edición con Gerencia y, si son 4, también Estudios con Estrategia.</p>
+  <button class="btn" data-a="empresa-guardar" data-v="${e ? e.id : ''}">${e ? 'Guardar cambios' : 'Crear empresa y código'}</button>${libre ? `<button class="btn sec" style="color:var(--r);border-color:var(--r)" data-a="empresa-borrar" data-v="${e.id}">Eliminar empresa</button>` : ''}`;
+}
+
+// ---------- Vista Sala (proyector) ----------
+function vSala() {
+  const conEv = D.empresas.filter(e => e.activo);
+  if (S.salaEmp && emp(S.salaEmp) && emp(S.salaEmp).activo) {
+    const e = emp(S.salaEmp), a = e.activo, fin = finDe(a), p = producto(a.producto);
+    return `<div class="sala"><div style="display:flex;justify-content:space-between;align-items:center"><span class="k" style="color:var(--a)">Vista Sala · ${esc(e.nombre)}</span><button class="sb" data-a="sala-todas">← Todas las empresas</button></div>
+    <div style="opacity:.75;margin-top:14px">${esc(NCAT[a.cat])} · ${esc(NNIV[a.nivel])}</div><div class="f" style="font-size:clamp(22px,4vw,40px);margin:4px 0 14px">${esc(a.titulo)}</div>
+    <div style="display:flex;align-items:baseline;gap:12px"><span class="big reloj" data-fin="${fin}">${mmss((fin - ahora()) / 1000)}</span><span style="opacity:.6">de ${mmss(a.minutos * 60)}</span></div>
+    <div class="pb"><i data-barra="${fin}" data-tot="${a.minutos * 60000}" style="width:${Math.max(0, (fin - ahora()) / (a.minutos * 600))}%"></i></div>
+    <div style="margin:12px 0 8px">${esc(p.nombre)} · ${esc(CAT.niveles[a.nivel].exigencia)}</div><ol>${p.pasos.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
+    ${a.nivel === '3' ? `<div style="margin-top:22px;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button class="sb" data-a="sorteo" data-v="${e.id}">Sortear defensa oral</button><span style="color:var(--a);font-size:18px">${esc(a.sorteo || '')}</span></div>` : ''}</div>`;
+  }
+  return `<div class="sala"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><span class="k" style="color:var(--a)">Vista Sala · para proyectar · ${conEv.length} ${conEv.length === 1 ? 'evento' : 'eventos'} en curso</span><button class="sb" data-a="ir" data-v="b/mesa">Volver a la mesa</button></div>
+  <div class="g">${D.empresas.map(e => {
+    if (!e.activo) return `<div class="cs no"><b>${esc(e.nombre)}</b><span class="lv" style="color:inherit;opacity:.7">${e.estado === 'dis' ? 'Disuelta' : 'Sin evento'}</span><span class="f" style="margin-top:6px">Trabaja en su carpeta</span></div>`;
+    const a = e.activo, fin = finDe(a);
+    return `<button class="cs ${a.nivel === '3' ? 'cr' : ''}" data-a="sala-emp" data-v="${e.id}"><b>${esc(e.nombre)}</b><span class="lv" style="color:inherit;opacity:.7">${esc(NCAT[a.cat])} · ${esc(NNIV[a.nivel])}</span><span class="f" style="margin:6px 0 auto;font-size:15px">${esc(a.titulo)}</span><span class="reloj" style="font-size:30px;font-weight:600;margin-top:8px" data-fin="${fin}">${mmss((fin - ahora()) / 1000)}</span><span class="pb" style="display:block"><i data-barra="${fin}" data-tot="${a.minutos * 60000}" style="width:${Math.max(0, (fin - ahora()) / (a.minutos * 600))}%"></i></span></button>`;
+  }).join('')}</div>${tickerSala()}</div>`;
+}
+
+function tickerSala() {
+  const ns = D.noticias.slice(-3).reverse();
+  if (!ns.length) return '';
+  return `<div style="margin-top:16px;border-top:1px solid rgba(246,243,236,.25);padding-top:10px"><span class="k" style="color:var(--a)">Noticiero del mercado</span>${ns.map(n => `<div style="margin-top:6px;font-size:15px">${esc(n.texto)}</div>`).join('')}</div>`;
+}
+
+/* global noticia, cerrarSemana, completar, D, S, CAT, EVS, ROLES, CORTO, NCAT, NNIV, DECALOGO, RUBRICAS, PAGO_EVENTO, APORTE_INTEGRACION, GRACIA_MS, CLAVE, CLAVE_BANCO, canal, $, esc, uid, M, MS, pct, mmss, emp, saldo, presentes, cargar, guardar, guardarS, partidaNueva, mov, aplicar, proponer, proponerEn, propuestaDe, describir, lanzar, estadoVotos, confirmarRuta, listaCotejo, cerrarEvento, puedeDisolver, cobrarCreditos, producto, vInicio, vEntrar, vEmpresa, vBancoEntrar, vBanco, hojaFirma, hEvaluar, hForzar, hCambiar, hIntegrar, rolesFirmados, integrantes */
+// ================= Rutas, dibujo y acciones =================
+let pantalla = null, porDibujar = false;
+
+function ruta() {
+  const h = (location.hash || '#inicio').slice(1);
+  const [zona, vista] = h.split('/');
+  if (zona === 'e') { if (S.modo !== 'empresa') return 'entrar'; S.vista = vista || 'portafolio'; return 'empresa'; }
+  if (zona === 'b') { if (S.modo !== 'banco') return 'banco-entrar'; S.vista = vista || 'mesa'; return 'banco'; }
+  if (zona === 'entrar') return S.modo === 'empresa' ? (location.hash = '#e/portafolio', 'empresa') : 'entrar';
+  if (zona === 'banco-entrar') return S.modo === 'banco' ? (location.hash = '#b/mesa', 'banco') : 'banco-entrar';
+  return 'inicio';
+}
+function render(force) {
+  const act = document.activeElement;
+  if (!force && act && $('#app').contains(act) && /INPUT|TEXTAREA|SELECT/.test(act.tagName)) { porDibujar = true; pedirPantalla(); avisarAlerta(); return; } // no borrar lo que se escribe
+  porDibujar = false;
+  if (!window.CONFIG || !CONFIG.databaseURL) { $('#app').innerHTML = vSinConfigurar(); return; }
+  let p = ruta(); if (p === 'empresa' && (!listo || !emp(S.emp))) p = 'cargando';
+  document.body.className = p === 'banco' ? 'banco' : '';
+  const html = { inicio: vInicio, cargando: vCargando, entrar: vEntrar, empresa: vEmpresa, 'banco-entrar': vBancoEntrar, banco: vBanco }[p]();
+  const y = pantalla === p + S.vista ? window.scrollY : 0;
+  $('#app').innerHTML = html; pantalla = p + S.vista;
+  if (y) window.scrollTo(0, y);
+  pedirPantalla(); avisarAlerta();
+}
+addEventListener('hashchange', () => { cerrarHoja(); render(true); window.scrollTo(0, 0); });
+
+// ---------- Avisos breves y hojas ----------
+let tToast = null;
+function toast(txt, err) {
+  const t = $('#toast'); t.textContent = txt; t.className = err ? 'err' : ''; t.style.display = 'block';
+  clearTimeout(tToast); tToast = setTimeout(() => { t.style.display = 'none'; }, err ? 6000 : 3500);
+}
+function abrirHoja(html) { $('#hoja').innerHTML = html; $('#hoja').classList.add('on'); $('#fondo').classList.add('on'); $('#hoja').scrollTop = 0; }
+function cerrarHoja() { $('#hoja').classList.remove('on'); $('#fondo').classList.remove('on'); }
+
+// ---------- Entrada, pantalla encendida y alertas nuevas ----------
+let bloqueo = null;
+function pedirPantalla() {
+  const quiero = S.modo === 'empresa' && D.clase.abierta && !document.hidden;
+  if (quiero && !bloqueo && 'wakeLock' in navigator) {
+    navigator.wakeLock.request('screen').then(l => { bloqueo = l; l.addEventListener('release', () => { bloqueo = null; }); }).catch(() => { /* el navegador no lo permite */ });
+  } else if (!quiero && bloqueo) { bloqueo.release().catch(() => {}); bloqueo = null; }
+}
+function avisarMovimiento(e) { // depósitos, sanciones, ajustes y respuestas de crédito que hizo el banco
+  const cr = D.creditos.filter(c => c.emp === e.id && ['contraoferta', 'rechazado', 'vigente'].includes(c.estado)).map(c => c.id + c.estado).join(' ');
+  const ms = D.movs.filter(m => m.emp === e.id && ['sancion', 'contrato', 'ajuste', 'integracion', 'interes', 'salida'].includes(m.tipo) && !m.motivo.startsWith('Corrección') && m.ts > (S.movVisto || 0));
+  const antes = S.credVisto; if (S.movVisto == null || antes == null) { S.movVisto = ahora(); S.credVisto = cr; guardarS(); return; }
+  if (ms.length) { const m = ms[ms.length - 1]; S.movVisto = m.ts; guardarS(); toast(m.motivo + ': ' + MS(m.monto), m.monto < 0); }
+  if (cr !== antes) { const c = D.creditos.find(x => x.emp === e.id && cr.includes(x.id + x.estado) && !antes.includes(x.id + x.estado)); S.credVisto = cr; guardarS(); if (c && c.estado !== 'vigente') toast(c.estado === 'rechazado' ? 'El banco rechazó su crédito' : 'El banco respondió su crédito: revisen la contraoferta'); }
+}
+function avisarAlerta() {
+  if (S.modo !== 'empresa') return;
+  const e = emp(S.emp); if (!e) return; avisarMovimiento(e); if (!e.activo) return;
+  if (S.ultimoAviso !== D.aviso[e.id]) {
+    S.ultimoAviso = D.aviso[e.id]; guardarS();
+    if (S.vista !== 'alerta' || porDibujar) toast('Nueva alerta: ' + e.activo.titulo);
+    try { navigator.vibrate && navigator.vibrate([120, 60, 120]); } catch (er) { /* sin vibración */ }
+  }
+}
+
+// ---------- Salidas de la app (por minuto, con gracia) ----------
+document.addEventListener('visibilitychange', () => {
+  if (S.modo === 'empresa') { if (document.hidden) meFui(); else marcarEntrada(); }
+  pedirPantalla();
+});
+addEventListener('pagehide', meFui);
+
+document.addEventListener('focusout', () => setTimeout(() => { if (porDibujar) render(); }, 150));
+
+// ---------- Relojes ----------
+setInterval(() => {
+  if (!D.clase.abierta) return; // en pausa
+  document.querySelectorAll('[data-fin]').forEach(el => {
+    const s = (Number(el.dataset.fin) - ahora()) / 1000;
+    el.textContent = s > 0 ? mmss(s) : 'Tiempo'; el.classList.toggle('dn', s <= 0);
+  });
+  document.querySelectorAll('[data-barra]').forEach(el => { el.style.width = Math.max(0, (Number(el.dataset.barra) - ahora()) / Number(el.dataset.tot) * 100) + '%'; });
+}, 1000);
+
+// ---------- Acciones ----------
+const val = id => { const el = document.getElementById(id); return el ? el.value.trim() : ''; };
+function otorgar(c) {
+  c.estado = 'vigente'; c.vence = D.semana + 1; noticia(c.emp, 'evento', emp(c.emp).nombre + ' obtiene financiamiento del banco');
+  mov(c.emp, 'credito', c.monto, 'Crédito del banco (' + c.pctFinal + ' % del dinero total, vence la semana ' + c.vence + ')');
+}
+function recalcular() {
+  const e = emp(S.hojaEmp); if (!e || !e.activo) return;
+  const a = e.activo, ev = EVS[a.ev];
+  const marcados = document.querySelectorAll('#lista input:checked').length, total = listaCotejo(a).length;
+  const l = marcados / total, bien = l >= 0.6;
+  $('#ev-pct').textContent = pct(l); $('#ev-monto').textContent = M(Math.round(PAGO_EVENTO[a.nivel] * l));
+  $('#ev-res').textContent = bien ? 'Bien resuelto' : 'Bajo 60 %'; $('#ev-res').className = bien ? 'up' : 'dn';
+  let ef = '';
+  if (a.nivel === '1') { const r = ev.rutas.find(x => x.ruta === a.rutaElegida); ef = r && r.desencadena ? 'Queda pendiente la continuación: ' + r.desencadena.mensaje : ''; }
+  else if (a.nivel === '3') ef = bien ? 'Salida buena: ' + ev.crisis.salida_buena.texto : (puedeDisolver(e) ? 'Salida mala: puede disolverse o quedar otra vez en intervención.' : 'Salida mala: −$60 M, el indicador baja a 30 y queda en intervención.');
+  else { const d = ev.rutas.find(x => x.ruta === a.ruta).desencadena; const s = bien ? d.si_bien : d.si_mal; ef = (s.texto || '') + (s.resultado === 'crisis' ? ' · se abre una crisis' : ''); }
+  $('#ev-efecto').textContent = ef;
+  const box = document.getElementById('dis-box'); if (box) box.style.display = bien ? 'none' : 'flex';
+}
+function sugerirSancion() {
+  const id = val('sa-emp'), n = val('sa-norma'); if (n === 'otro') { $('#sa-vez').textContent = 'Otro motivo: monto libre'; return; }
+  const veces = D.sanciones.filter(x => x.emp === id && String(x.idx) === n && !(x.apelacion && x.apelacion.estado === 'acogida')).length;
+  $('#sa-monto').value = DECALOGO[n][veces ? 3 : 2]; $('#sa-vez').textContent = veces ? 'Reiteración (ya tiene ' + veces + ')' : 'Primera vez';
+}
+
+const nuevoCodigo = () => { const L = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; const a = new Uint32Array(6); crypto.getRandomValues(a); return [...a].map(x => L[x % L.length]).join(''); };
+async function codigoLibre() { for (let i = 0; i < 8; i++) { const c = nuevoCodigo(); if (!await Red.leer('cod/' + c)) return c; } throw new Error('No se pudo crear el código. Reintenta.'); }
+async function crearEmpresa(nombre, proyecto, n, i) {
+  const id = 'e' + uid(), cod = await codigoLibre();
+  await Red.poner('cod/' + cod, { c: S.curso, e: id }); await Red.poner(ruta_('st', id), empaca(estadoInicial(id, nombre, proyecto, cod, i, n)));
+  if (!raw.pub) await Red.cambiar(ruta_('pub'), { sem: 1, ind: [{ semana: 1, valor: 100 }] });
+  return id;
+}
+async function sinAuto(f) { enPausa = true; try { await f(); await new Promise(r => setTimeout(r, 300)); } finally { enPausa = false; } }
+const sigI = () => D.empresas.reduce((m, e) => Math.max(m, e.i + 1), 0);
+const ids = () => D.empresas.map(e => e.id);
+function pedirClase() { if (!D.clase.abierta) throw new Error('El mercado está cerrado: espera a que el banco abra la clase.'); }
+
+const ACCIONES = {
+  ir: v => { location.hash = '#' + v; },
+  'cerrar-hoja': () => cerrarHoja(),
+  rolsel: v => { S.codigoTmp = val('codigo'); const i = Number(v); const r = S.rolesSel || []; S.rolesSel = r.includes(i) ? r.filter(x => x !== i) : r.concat(i); return 'S'; },
+  // ---- empresa ----
+  entrar: async () => {
+    if (!(S.rolesSel || []).length) throw new Error('Paso 2 · Rol: marca al menos un rol.');
+    const cod = val('codigo').toUpperCase(); if (cod.length !== 6) throw new Error('Paso 1 · Código: tiene 6 letras o números.');
+    try { await Red.anonimo(); } catch (e) { throw new Error('No se pudo entrar: revisa la conexión a internet. (' + (e.code || e.message) + ')'); }
+    const x = await Red.leer('cod/' + cod); if (!x) throw new Error('Paso 1 · Código: no hay ninguna empresa con el código «' + cod + '». Revísalo con tu equipo.');
+    try { await Red.poner('m/' + Red.yo(), { cod, c: x.c, e: x.e }); } catch (e) { throw new Error('El banco retiró el acceso de este equipo. Habla con tu profesor.'); }
+    Object.assign(S, { modo: 'empresa', cod, curso: x.c, emp: x.e, roles: S.rolesSel.slice().sort((a, b) => a - b), rolesSel: [], codigoTmp: '', ultimoAviso: null, movVisto: ahora(), credVisto: null, vistasNoticias: 0 }); S.rolVoto = S.roles[0]; guardarS();
+    oirEmpresa(); location.hash = '#e/portafolio';
+    for (let i = 0; i < 80 && !listo; i++) await new Promise(r => setTimeout(r, 100));
+    const e = emp(S.emp); if (!e) return 'S';
+    S.ultimoAviso = D.aviso[e.id] || null; guardarS();
+    const otros = (D.equipos[e.id] || []).filter(q => q.uid !== Red.yo() && q.enClase && q.con && !q.cerr).flatMap(q => q.roles); const ya = S.roles.filter(r => otros.includes(r));
+    if (ya.length) toast('Ya hay otro equipo como ' + ya.map(r => CORTO[r]).join(' y ') + '. Si no es de su grupo, avisen al banco.', true);
+    if (e.estado !== 'dis' && faltanFirmas(e).length) setTimeout(() => { if (S.modo === 'empresa' && emp(S.emp)) abrirHoja(hojaFirma(emp(S.emp), faltanFirmas(emp(S.emp)))); }, 80);
+    return 'S';
+  },
+  'h-firmar': () => { const e = emp(S.emp); abrirHoja(hojaFirma(e, faltanFirmas(e))); },
+  firmar: async () => {
+    if (!document.getElementById('acepto').checked) throw new Error('Marca el compromiso antes de firmar.');
+    for (const r of faltanFirmas(emp(S.emp))) await Red.poner(ruta_('in', S.emp, 'fir', r), Red.SELLO);
+    cerrarHoja(); toast('Decálogo firmado');
+  },
+  salir: async () => {
+    if (S.modo === 'empresa') { if (listo && conectado) await Red.poner(miEq() + '/cerr', true).catch(() => {}); dejarEmpresa(); }
+    else { S.modo = null; S.salaEmp = null; callar(); await Red.salir(); }
+    guardarS(); cerrarHoja(); location.hash = '#inicio'; return 'S';
+  },
+  graf: v => { S.graf = v; return 'S'; },
+  paso: async () => { const a = emp(S.emp).activo; if (a && a.fase === 'ruta') await Red.poner(ruta_('in', S.emp, 'paso', a.uid), Math.min(3, a.paso + 1)); },
+  rolvoto: v => { S.rolVoto = Number(v); return 'S'; },
+  votar: async v => {
+    const e = emp(S.emp), a = e.activo; if (!a || a.fase !== 'ruta') return; const r = S.rolVoto != null ? S.rolVoto : S.roles[0]; pedirClase();
+    if (!rolesFirmados(e).includes(r)) throw new Error('Este rol no ha firmado el decálogo.');
+    await marcarEntrada(); await Red.poner(ruta_('in', S.emp, 'vot', a.uid, r), v);
+    const sig = S.roles.find(x => x !== r && !a.votos[x]); if (sig != null) { S.rolVoto = sig; return 'S'; }
+  },
+  'confirmar-ruta': v => {
+    const e = emp(S.emp), a = e.activo; if (!a || a.fase !== 'ruta') return; pedirClase();
+    const st = estadoVotos(e); if (!st.acuerdo || st.letra !== v) throw new Error('La ruta aún no tiene acuerdo de todos los roles presentes.');
+    return pedirRuta(e, v, false, 'Ruta ' + letraVista(e, a.ev, v) + ' confirmada');
+  },
+  gerencia: v => { const e = emp(S.emp); if (!S.roles.includes(0)) throw new Error('Solo la Gerencia General puede decidir.'); if (!e.activo || e.activo.fase !== 'ruta') return; pedirClase(); return pedirRuta(e, v, true, 'La Gerencia decidió la ruta ' + letraVista(e, e.activo.ev, v)); },
+  'credito-pedir': async () => {
+    const monto = Number(val('cr-monto')), p = Number(val('cr-pct')); const c = { monto, pct: p, uso: val('cr-uso'), tesis: val('cr-tesis'), r1: val('cr-r1'), r2: val('cr-r2'), ts: Math.round(ahora()) };
+    if (!(monto > 0)) throw new Error('Escribe un monto mayor que cero.');
+    const tope = Math.max(100, patrimonio(S.emp)); if (monto > tope) throw new Error('El banco presta hasta ' + M(tope) + ': no más de lo que la empresa tiene hoy.');
+    if (!(p > 0 && p <= 50)) throw new Error('El % propuesto va de 1 a 50.');
+    if (!c.uso || !c.tesis || !c.r1 || !c.r2) throw new Error('Completen para qué, la tesis y las dos razones: es su argumento ante el banco.');
+    await Red.poner(ruta_('in', S.emp, 'cred', uid()), c); toast('Solicitud enviada al banco'); return 'S';
+  },
+  'credito-aceptar': async v => { await Red.poner(ruta_('in', S.emp, 'ace', v), true); toast('Aceptaron la oferta. El banco deposita el crédito.'); },
+  'credito-replica': v => { abrirHoja(`<h3>Réplica al banco</h3><p class="mu" style="font-size:13px">Respondan la objeción en dos o tres oraciones.</p><textarea id="rep" class="i" maxlength="400" aria-label="Réplica"></textarea><button class="btn" data-a="replica-enviar" data-v="${v}">Enviar réplica</button>`); },
+  'replica-enviar': async v => { const t = val('rep'); if (!t) throw new Error('Escriban la réplica.'); await Red.poner(ruta_('in', S.emp, 'rep', v), { t, ts: Math.round(ahora()) }); cerrarHoja(); },
+  apelar: v => { abrirHoja(`<h3>Escrito de descargos</h3><p class="mu" style="font-size:13px">Hechos que reconocen, hechos que rebaten, pruebas y qué solicitan. Se puede apelar una sola vez.</p><textarea id="ape" class="i" maxlength="600" style="min-height:120px" aria-label="Descargos"></textarea><button class="btn" data-a="apelar-enviar" data-v="${v}">Enviar apelación</button>`); },
+  'apelar-enviar': async v => { const t = val('ape'); if (!t) throw new Error('Escriban los descargos.'); await Red.poner(ruta_('in', S.emp, 'ape', v), { t, ts: Math.round(ahora()) }); cerrarHoja(); toast('Apelación enviada'); },
+  // ---- banco ----
+  'banco-entrar': async () => {
+    const mal = t => { document.getElementById('clave-err').innerHTML = '<div class="ban er">' + t + '</div>'; return 'N'; };
+    try { await Red.banco(document.getElementById('clave').value); } catch (e) { const c = e.code || ''; return mal(/network/.test(c) ? 'Sin conexión a internet.' : /too-many/.test(c) ? 'Demasiados intentos. Espera unos minutos.' : /operation-not|user-not-found|configuration/.test(c) ? 'Falta crear la cuenta del banco en Firebase (guía, paso 3).' : 'Clave incorrecta.'); }
+    S.modo = 'banco'; S.curso = S.curso || '1a'; guardarS(); oirBanco(); location.hash = '#b/mesa'; return 'S';
+  },
+  curso: v => { if (v === S.curso) return; S.curso = v; S.salaEmp = null; S.ctEmp = null; S.niv = {}; guardarS(); oirBanco(); return 'S'; },
+  clase: async () => {
+    if (!D.empresas.length) throw new Error('Primero crea las empresas del curso en Configuración.');
+    const uids = Object.entries(D.fuera);
+    if (D.clase.abierta) {
+      const h = ahora(); await op(ids(), () => { uids.forEach(([u, f]) => cobrar(f.emp, u + '_' + f.desde, f.roles, f.desde, h)); pausarRelojes(); });
+      await Red.poner(ruta_('pub', 'clase'), { abierta: false }); for (const [u, f] of uids) await Red.poner(ruta_('in', f.emp, 'eq', u, 'fu'), null);
+      toast('Clase cerrada: relojes en pausa. Conviene descargar el respaldo en «Más».');
+    } else { await op(ids(), () => { reanudarRelojes(); }); await Red.poner(ruta_('pub', 'clase'), { abierta: true, id: uid(), desde: Math.round(ahora()) }); toast('Clase abierta'); }
+  },
+  deshacer: async () => { toast('Deshecho: ' + await deshacer()); },
+  lanzar: async v => { pedirClase(); const n = emp(v).nombre; if (!await op(v, () => lanzar(emp(v), propuestaDe(emp(v))), 'evento lanzado a ' + n)) throw new Error(n + ' ya tiene un evento en curso.'); toast('Evento lanzado a ' + n); },
+  'lanzar-todos': async () => { pedirClase(); let n = 0; await op(ids(), () => { n = 0; D.empresas.forEach(e => { if (e.estado !== 'dis' && !e.activo && lanzar(e, propuestaDe(e))) n++; }); return n > 0; }, 'eventos lanzados a todas'); toast(n + (n === 1 ? ' evento lanzado' : ' eventos lanzados')); },
+  'h-evaluar': v => { S.hojaEmp = v; abrirHoja(hEvaluar(emp(v))); recalcular(); },
+  evaluar: async v => {
+    const e = emp(v); if (!e.activo) throw new Error('El evento ya se cerró.'); const u = e.activo.uid;
+    const l = document.querySelectorAll('#lista input:checked').length / listaCotejo(e.activo).length;
+    if (!l && S.cero !== u) { S.cero = u; throw new Error('No marcaste ningún ítem. Toca otra vez si quieres cerrar con 0 %.'); }
+    const dis = document.getElementById('disolver'), disolver = !!(dis && dis.checked && l < 0.6);
+    const n = await op(v, () => { const x = emp(v); if (!x.activo || x.activo.uid !== u || x.activo.fase === 'ruta') return false; return cerrarEvento(x, l, { disolver }); }, 'evaluación de ' + e.nombre);
+    if (!n) throw new Error('El evento cambió desde otro equipo. Revísalo de nuevo.');
+    cerrarHoja(); toast(e.nombre + ': ' + n.resultado + ' · ' + MS(n.pago) + ' por el producto');
+  },
+  'h-forzar': v => abrirHoja(hForzar(emp(v))),
+  forzar: async v => { const [id, l] = v.split(':'); const e = emp(id), t = letraVista(e, e.activo.ev, l); if (!await op(id, () => { if (!confirmarRuta(emp(id), l, false)) return false; emp(id).activo.porBanco = true; }, 'ruta fijada a ' + e.nombre)) throw new Error('La empresa ya confirmó su ruta.'); cerrarHoja(); toast('Ruta ' + t + ' fijada por el banco'); },
+  'h-cambiar': v => abrirHoja(hCambiar(emp(v))),
+  cambiar: async v => { const id = Number(val('cb-ev')), n = val('cb-niv'); await op(v, () => { const e = emp(v); e.propuesta = proponerEn(e, EVS[id].categoria, n, id); }); cerrarHoja(); },
+  'cambiar-auto': async v => { await op(v, () => { emp(v).propuesta = null; }); cerrarHoja(); },
+  'h-integrar': v => abrirHoja(hIntegrar(emp(v))),
+  integrar: async v => {
+    const sel = ROLES.map((_, i) => val('int-' + i)); let n = 0; if (!sel.some(Boolean)) throw new Error('Elige al menos una empresa de destino.');
+    await op(ids(), () => {
+      const e = emp(v); e.destinoDe = e.destinoDe || {}; e.destinoCod = e.destinoCod || {}; n = 0; const cupo = {};
+      sel.forEach((d, i) => { if (d && !e.destinoDe[i]) cupo[d] = (cupo[d] || 0) + 1; });
+      Object.entries(cupo).forEach(([d, x]) => { if (integrantes(emp(d)) + x > MAX_INTEGRANTES) throw new Error(emp(d).nombre + ' pasaría de 7 integrantes. No se movió a nadie.'); });
+      sel.forEach((d, i) => { if (!d || e.destinoDe[i]) return; const o = emp(d); e.destinoDe[i] = d; e.destinoCod[i] = o.codigo; o.integrados.push({ de: e.id, rol: i }); mov(d, 'integracion', APORTE_INTEGRACION, 'Aporte de integración: ' + ROLES[i] + ' de ' + e.nombre); noticia(d, 'bueno', o.nombre + ' incorpora a ' + ROLES[i] + ' de ' + e.nombre); n++; });
+    }, 'reubicación de integrantes');
+    cerrarHoja(); toast(n + (n === 1 ? ' integrante reubicado' : ' integrantes reubicados'));
+  },
+  rub: v => { S.rub = v; S.niv = {}; return 'S'; },
+  nivel: v => { const [i, n] = v.split(':').map(Number); S.niv = S.niv || {}; S.niv[i] = n; return 'S'; },
+  depositar: async () => {
+    const id = val('ct-emp'), e = emp(id), k = S.rub || 'ficha', R = RUBRICAS[k]; if (!R.crit.every((_, i) => S.niv[i])) throw new Error('Marca un nivel en cada criterio.');
+    const tot = R.crit.reduce((a, _, i) => a + S.niv[i], 0), l = tot / (R.crit.length * 4);
+    await op(id, () => { const previo = depositoVigente(id, k); if (previo) { previo.anulado = true; mov(id, 'contrato', -previo.monto, 'Corrección: se reemplaza ' + R.nombre); }
+      mov(id, 'contrato', Math.round(R.monto * l), R.nombre + ' (' + tot + '/' + R.crit.length * 4 + ' · ' + pct(l) + ')', null, { prod: k }); levantarIntervencion(emp(id), l); }, 'depósito a ' + e.nombre);
+    S.niv = {}; S.ctEmp = id; toast('Depositado a ' + e.nombre + ': ' + M(Math.round(R.monto * l))); return 'S';
+  },
+  'cb-aceptar': async v => { const c = D.creditos.find(x => x.id === v); await op(c.emp, () => { const x = D.creditos.find(z => z.id === v); if (!['pendiente', 'replica'].includes(x.estado)) return false; x.pctFinal = x.estado === 'replica' ? x.contra.pct : x.pct; otorgar(x); }, 'crédito a ' + emp(c.emp).nombre); toast('Crédito otorgado'); },
+  'cb-contra': v => { const c = D.creditos.find(x => x.id === v); abrirHoja(`<h3>Contraoferta</h3><p class="mu" style="font-size:13px">Propusieron ${c.pct} %. Responde con tu % y una objeción a su argumento.</p><label class="c" for="co-pct">% que ofrece el banco</label><input id="co-pct" class="i n" type="number" min="1" max="50" value="${Math.min(50, c.pct + 3)}"><label class="c" for="co-obj">Objeción</label><textarea id="co-obj" class="i" maxlength="300"></textarea><button class="btn" data-a="cb-contra-enviar" data-v="${v}">Enviar contraoferta</button>`); },
+  'cb-contra-enviar': async v => { const p = Number(val('co-pct')), o = val('co-obj'); if (!(p > 0 && p <= 50) || !o) throw new Error('Escribe un % de 1 a 50 y la objeción.'); const c = D.creditos.find(x => x.id === v); await op(c.emp, () => { const x = D.creditos.find(z => z.id === v); if (x.estado !== 'pendiente') return false; x.contra = { pct: p, objecion: o }; x.estado = 'contraoferta'; }); cerrarHoja(); },
+  'cb-rechazar': async v => { const c = D.creditos.find(x => x.id === v); await op(c.emp, () => { const x = D.creditos.find(z => z.id === v); if (!['pendiente', 'replica'].includes(x.estado)) return false; x.estado = 'rechazado'; }, 'rechazo de crédito'); },
+  sancionar: async () => {
+    const id = val('sa-emp'), n = val('sa-norma'), r = val('sa-rol'), monto = Number(val('sa-monto')), com = val('sa-com'); if (!(monto > 0)) throw new Error('El monto debe ser mayor que cero.');
+    const norma = n === 'otro' ? 'Otro motivo' : (Number(n) + 1) + '. ' + DECALOGO[n][1], rol = r === '' ? null : Number(r);
+    await op(id, () => { D.sanciones.push({ id: uid(), emp: id, idx: n, norma, rol, monto, comentario: com, ts: ahora() }); mov(id, 'sancion', -monto, 'Sanción: ' + norma, rol); }, 'sanción a ' + emp(id).nombre);
+    toast('Sanción aplicada a ' + emp(id).nombre); return 'S';
+  },
+  'apel-acoger': async v => { const s = D.sanciones.find(z => z.id === v); await op(s.emp, () => { const x = D.sanciones.find(z => z.id === v); if (!x.apelacion || x.apelacion.estado !== 'pendiente') return false; x.apelacion.estado = 'acogida'; mov(x.emp, 'sancion', x.monto, 'Apelación acogida: ' + x.norma); }, 'apelación acogida'); },
+  'apel-rechazar': async v => { const s = D.sanciones.find(z => z.id === v); await op(s.emp, () => { const x = D.sanciones.find(z => z.id === v); if (!x.apelacion || x.apelacion.estado !== 'pendiente') return false; x.apelacion.estado = 'rechazada'; }, 'apelación rechazada'); },
+  ajustar: async () => {
+    const id = val('aj-emp'), m = Number(val('aj-monto') || 0), c = val('aj-cat'), p = Number(val('aj-pts') || 0), mot = val('aj-mot'); if (!mot) throw new Error('Escribe el motivo del ajuste.'); if (!m && !(c && p)) throw new Error('Escribe un monto o los puntos de un indicador.');
+    await op(id, () => { const e = emp(id); if (m) mov(id, 'ajuste', m, 'Ajuste: ' + mot); if (c && p) e.ind[c] = Math.max(0, Math.min(100, e.ind[c] + p)); }, 'ajuste a ' + emp(id).nombre); toast('Ajuste aplicado a ' + emp(id).nombre); return 'S';
+  },
+  'h-semana': () => abrirHoja(`<h3>¿Pasar a la semana ${D.semana + 1}?</h3><p>Se cobran los créditos vencidos y se cierra la variación semanal del noticiero. No se puede deshacer.</p><button class="btn" data-a="semana" data-v="${D.semana}">Pasar a la semana ${D.semana + 1}</button><button class="btn sec" data-a="cerrar-hoja">Cancelar</button>`),
+  semana: async v => {
+    const s = Number(v); if (s !== D.semana) return cerrarHoja(); const valor = valorIndice();
+    if (!await Red.tx(ruta_('pub', 'sem'), x => ((x || 1) === s ? s + 1 : undefined))) return cerrarHoja();
+    await op(ids(), () => { D.semana = s + 1; D.empresas.forEach(e => { cobrarCreditos(e.id); D.base[e.id] = patrimonio(e.id); }); });
+    await Red.poner(ruta_('pub', 'ind'), D.indice.concat([{ semana: s + 1, valor }])); await publicar(); cerrarHoja(); toast('Semana ' + (s + 1));
+  },
+  'noticia-publicar': async () => { const t = val('no-txt'); if (!t) throw new Error('Escribe el titular.'); await Red.poner(ruta_('pub', 'not', uid()), { emp: null, tipo: 'banco', texto: t, ts: Math.round(ahora()), semana: D.semana }); toast('Comunicado publicado'); return 'S'; },
+  'noticia-retirar': async v => { await Red.poner(ruta_('pub', 'not', v), null); toast('Titular retirado'); },
+  // ---- configuración ----
+  'h-empresa': v => abrirHoja(hEmpresa(v ? emp(v) : null)),
+  'empresa-guardar': async v => {
+    const nombre = val('em-nom'), proyecto = document.getElementById('em-pro').value, n = Number(val('em-n')); if (!nombre) throw new Error('Escribe el nombre de la empresa.');
+    if (D.empresas.some(e => e.id !== v && e.nombre.toLowerCase() === nombre.toLowerCase())) throw new Error('Ya hay una empresa con ese nombre en el curso.');
+    if (v) await op(v, () => { Object.assign(emp(v), { nombre, proyecto, n }); }); else { await crearEmpresa(nombre, proyecto, n, sigI()); await publicar(); } cerrarHoja();
+  },
+  'crear-seis': async () => { let i = sigI(); for (const [n, l] of EMPRESAS0) await crearEmpresa(n, PROYECTOS.find(p => p[0] === l), 6, i++); await publicar(); toast('Seis empresas creadas, cada una con su código'); },
+  'empresa-borrar': async v => { const e = emp(v); if (D.movs.filter(m => m.emp === v).length > 1) throw new Error('Esta empresa ya tiene historia: no se puede eliminar.'); await Red.poner('cod/' + e.codigo, null); await Red.poner(ruta_('st', v), null); await Red.poner(ruta_('in', v), null); await publicar(); cerrarHoja(); toast('Empresa eliminada'); },
+  'h-codigo': v => abrirHoja(`<h3>¿Cambiar el código de ${esc(emp(v).nombre)}?</h3><p>Todos sus equipos quedan fuera y deben entrar otra vez con el código nuevo.</p><button class="btn" data-a="codigo" data-v="${v}">Cambiar código</button><button class="btn sec" data-a="cerrar-hoja">Cancelar</button>`),
+  codigo: async v => { const viejo = emp(v).codigo, n = await codigoLibre(); await Red.poner('cod/' + n, { c: S.curso, e: v }); await op(v, () => { emp(v).codigo = n; }); await Red.poner(ruta_('in', v, 'eq'), null); await Red.poner('cod/' + viejo, null); cerrarHoja(); toast('Código nuevo: ' + n); },
+  'h-expulsar': v => { const [id] = v.split(':'); abrirHoja(`<h3>¿Expulsar este equipo de ${esc(emp(id).nombre)}?</h3><p>No podrá volver a entrar con ningún código desde ese celular.</p><button class="btn rojo" data-a="expulsar" data-v="${v}">Expulsar</button><button class="btn sec" data-a="cerrar-hoja">Cancelar</button>`); },
+  expulsar: async v => { const [id, u] = v.split(':'); await Red.poner('exp/' + u, true); await Red.poner('m/' + u, null); await Red.poner(ruta_('in', id, 'eq', u), null); cerrarHoja(); toast('Equipo expulsado'); },
+  'h-reiniciar': () => abrirHoja(`<h3>¿Reiniciar ${esc(nombreCurso(S.curso))}?</h3><p>Se borran saldos, eventos, créditos, sanciones, firmas y titulares. Las empresas y sus códigos se mantienen. No se puede deshacer: descarga antes un respaldo.</p><button class="btn rojo" data-a="reiniciar">Sí, reiniciar</button><button class="btn sec" data-a="cerrar-hoja">Cancelar</button>`),
+  reiniciar: async () => {
+    if (D.clase.abierta) throw new Error('Cierra la clase antes de reiniciar.');
+    const st = Object.fromEntries(D.empresas.map(e => [e.id, empaca(estadoInicial(e.id, e.nombre, e.proyecto, e.codigo, e.i, e.n))]));
+    await sinAuto(() => Red.cambiar('c/' + S.curso, { st, in: null, bk: null, pub: { sem: 1, ind: [{ semana: 1, valor: 100 }] } })); await publicar(); cerrarHoja(); toast('Partida reiniciada');
+  },
+  respaldar: () => { const b = new Blob([JSON.stringify({ app: 'confines-capital', curso: S.curso, fecha: new Date().toISOString(), datos: { pub: raw.pub, st: raw.st, in: raw.in } })], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'ConfinesCapital-' + S.curso + '-' + new Date().toISOString().slice(0, 10) + '.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); toast('Respaldo descargado'); },
+  'h-restaurar': () => abrirHoja(`<h3>Restaurar un respaldo</h3><p>Reemplaza todo lo que hay en ${esc(nombreCurso(S.curso))} por lo que trae el archivo.</p><input type="file" id="arch" class="i" accept=".json,application/json" aria-label="Archivo de respaldo"><button class="btn rojo" data-a="restaurar">Reemplazar por el respaldo</button><button class="btn sec" data-a="cerrar-hoja">Cancelar</button>`),
+  restaurar: async () => {
+    const f = document.getElementById('arch').files[0]; if (!f) throw new Error('Elige el archivo del respaldo.'); let r; try { r = JSON.parse(await f.text()); } catch (e) { throw new Error('El archivo no se puede leer.'); }
+    if (r.app !== 'confines-capital' || !r.datos || !r.datos.st) throw new Error('Ese archivo no es un respaldo de Confines Capital.'); if (r.curso !== S.curso) throw new Error('El respaldo es de ' + nombreCurso(r.curso) + '. Cambia de curso primero.');
+    for (const e of D.empresas) if (!r.datos.st[e.id]) await Red.poner('cod/' + e.codigo, null);
+    for (const [id, x] of Object.entries(r.datos.st)) { const cod = JSON.parse(x.j).e.codigo, act = emp(id); if (act && act.codigo !== cod) await Red.poner('cod/' + act.codigo, null); await Red.poner('cod/' + cod, { c: S.curso, e: id }); }
+    await sinAuto(() => Red.cambiar('c/' + S.curso, { pub: { ...r.datos.pub, clase: { abierta: false } }, st: r.datos.st, in: r.datos.in || null, bk: null })); cerrarHoja(); toast('Respaldo restaurado');
+  },
+  'sala-emp': v => { S.salaEmp = v; return 'S'; },
+  'sala-todas': () => { S.salaEmp = null; return 'S'; },
+  sorteo: async v => { const pres = presentes(v), base = pres.length ? pres : ROLES.map((_, i) => i); const m = base.map(r => [Math.random(), r]).sort((a, b) => a[0] - b[0]).slice(0, 2).map(x => x[1]); await op(v, () => { if (!emp(v).activo) return false; emp(v).activo.sorteo = 'Defienden: ' + m.map(r => CORTO[r]).join(' y '); }); }
+};
+async function pedirRuta(e, v, g, txt) { // la primera confirmación manda; el banco aplica el dinero
+  const a = e.activo; try { await Red.poner(ruta_('in', S.emp, 'conf', a.uid), { r: v, g, ts: Math.round(ahora()) }); toast(txt); } catch (er) { toast('Otro equipo ya confirmó la ruta.'); }
+}
+let ocupado = false;
+async function ejecutar(a, v) {
+  const f = ACCIONES[a]; if (!f || ocupado) return; ocupado = true; const lento = setTimeout(() => document.body.classList.add('espera'), 350);
+  try { const r = await f(v); if (r === 'N') return; if (r === 'S') guardarS(); render(true); }
+  catch (er) { toast(/PERMISSION_DENIED|permission_denied/i.test(er.message + er.code) ? 'No autorizado: la situación cambió. Revisa la pantalla e intenta otra vez.' : er.message || String(er), true); }
+  finally { ocupado = false; clearTimeout(lento); document.body.classList.remove('espera'); }
+}
+document.addEventListener('click', ev => {
+  const t = ev.target.closest('[data-a]'); if (!t || t.disabled) return;
+  if (t.tagName === 'INPUT' || t.tagName === 'SELECT') return;
+  ev.preventDefault(); ejecutar(t.dataset.a, t.dataset.v);
+});
+document.addEventListener('change', ev => {
+  const t = ev.target; const a = t.dataset && t.dataset.a;
+  if (a === 'recalc') recalcular();
+  else if (a === 'ct-emp') { S.ctEmp = t.value; S.niv = {}; guardarS(); render(true); }
+  else if (a === 'sa-cambio') sugerirSancion();
+});
+document.addEventListener('keydown', ev => {
+  if (ev.key === 'Escape') cerrarHoja();
+  if (ev.key === 'Enter' && ['clave', 'codigo'].includes(ev.target.id)) { ev.preventDefault(); ejecutar(ev.target.id === 'clave' ? 'banco-entrar' : 'entrar'); }
+});
+document.addEventListener('input', ev => { if (ev.target.id === 'codigo') S.codigoTmp = ev.target.value.toUpperCase(); });
+
+// ---------- Arranque ----------
+async function arrancar() {
+  render(true); if (!window.CONFIG || !CONFIG.databaseURL) return;
+  if (!window.Red) await new Promise(ok => addEventListener('red-lista', ok, { once: true }));
+  await Red.iniciar(CONFIG);
+  Red.oir('.info/serverTimeOffset', v => { desfase = v || 0; });
+  Red.oir('.info/connected', v => { const antes = conectado; conectado = !!v; if (v) { caida = null; if (listo) { marcarEntrada(); if (S.modo === 'banco') auto(); } } if (antes !== conectado) setTimeout(() => render(), v ? 0 : 1500); });
+  if (S.modo === 'banco' && Red.esBanco()) oirBanco();
+  else if (S.modo === 'empresa' && Red.yo() && !Red.esBanco()) oirEmpresa();
+  else { S.modo = null; guardarS(); }
+  render(true);
+}
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+window.__cc = { get D() { return D; }, get raw() { return raw; }, S };
+arrancar();
+
+</script>
+</body>
+</html>
